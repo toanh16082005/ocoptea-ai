@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Environment & Secrets (TUYỆT ĐỐI KHÔNG ĐẨY API KEY LÊN GITHUB)
+.env
+.env.local
+.env.*.local
+
+# Temporary Office / Word lock files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+*.tmp
+
+# Temporary diagram render HTML
+script/_diagram_html/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

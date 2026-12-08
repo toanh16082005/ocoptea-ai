@@ -1,0 +1,864 @@
+[
+  {
+    "id": "TN-DINH-01",
+    "name": "Chè Đinh Ngọc Tân Cương (Đệ Nhất Danh Trà)",
+    "category": "Chè Thượng Hạng & Đỉnh Cao",
+    "ocop_rating": "5 sao",
+    "origin": "Xã Tân Cương, TP. Thái Nguyên",
+    "picking_standard": "1 tôm ngậm sương sớm (hái trước khi mặt trời mọc)",
+    "price_per_kg": 2000000,
+    "unit": "kg",
+    "packaging": [
+      "Hộp gỗ cao cấp 200g",
+      "Hộp 500g hút chân không",
+      "Hộp sơn mài quà biếu"
+    ],
+    "sensory": "Cánh trà xoăn nhỏ như chiếc đinh, phủ phấn tuyết trắng; nước xanh vàng sánh mật ong rừng; hương cốm non ngào ngạt; tiền chát dịu thanh tao, hậu ngọt béo ngậy sâu trong cuống họng.",
+    "brewing_guide": {
+      "tea_amount_grams": 7,
+      "water_volume_ml": 200,
+      "water_temp_celsius": "80°C - 85°C",
+      "steeping_seconds": 35,
+      "warning": "Tuyệt đối không dùng nước sôi 100°C làm cháy chè, đỏ nước và đắng chát."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-DINH-2026-XUAN01",
+      "harvest_season": "Vụ Xuân 2026",
+      "roast_date": "2026-03-15",
+      "expiry_date": "2027-03-15",
+      "initial_qty_kg": 15.0,
+      "remaining_qty_kg": 12.5,
+      "safety_stock_kg": 3.0
+    }
+  },
+  {
+    "id": "TN-DINH-02",
+    "name": "Chè Đinh Tiến Vua Tân Cương",
+    "category": "Chè Thượng Hạng & Đỉnh Cao",
+    "ocop_rating": "5 sao",
+    "origin": "Vùng chè cổ Tân Cương ven sông Công",
+    "picking_standard": "1 tôm đọt non tuyển chọn từ cây chè trung du cổ",
+    "price_per_kg": 3200000,
+    "unit": "kg",
+    "packaging": [
+      "Hộp gấm cao cấp 250g",
+      "Túi hút chân không 100g"
+    ],
+    "sensory": "Cánh trà đen óng ánh bạc, hương thơm ngát tựa hoa lan rừng kết hợp hương cốm; vị đượm ngọt sâu lắng, nước trà trong vắt ánh xanh ngọc bích.",
+    "brewing_guide": {
+      "tea_amount_grams": 7,
+      "water_volume_ml": 200,
+      "water_temp_celsius": "80°C - 85°C",
+      "steeping_seconds": 35,
+      "warning": "Nên dùng ấm tử sa hoặc ấm gốm Bát Tràng tráng nóng trước khi hãm trà."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-DINH-2026-THU01",
+      "harvest_season": "Vụ Thu 2026",
+      "roast_date": "2026-09-12",
+      "expiry_date": "2027-09-12",
+      "initial_qty_kg": 18.0,
+      "remaining_qty_kg": 14.0,
+      "safety_stock_kg": 4.0
+    }
+  },
+  {
+    "id": "TN-NON-01",
+    "name": "Chè Nõn Tôm Đặc Biệt Tân Cương",
+    "category": "Chè Thượng Hạng & Đỉnh Cao",
+    "ocop_rating": "5 sao",
+    "origin": "Xã Tân Cương, TP. Thái Nguyên",
+    "picking_standard": "1 tôm 1 lá non vừa hé ngậm sương",
+    "price_per_kg": 900000,
+    "unit": "kg",
+    "packaging": [
+      "Túi hút chân không 100g",
+      "Túi 200g",
+      "Túi 500g"
+    ],
+    "sensory": "Cánh chè xoăn nhỏ cong vút như hình con tôm; nước vàng ong ánh xanh; vị tiền chát dịu êm, hậu ngọt bùi ngậy đọng lại lâu.",
+    "brewing_guide": {
+      "tea_amount_grams": 8,
+      "water_volume_ml": 200,
+      "water_temp_celsius": "82°C - 85°C",
+      "steeping_seconds": 40,
+      "warning": "Dùng nước suối nguồn hoặc nước lọc RO để nguội bớt về 85°C để giữ trọn sắc nước xanh vàng."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-NON-2026-XUAN01",
+      "harvest_season": "Vụ Xuân 2026",
+      "roast_date": "2026-03-25",
+      "expiry_date": "2027-03-25",
+      "initial_qty_kg": 45.0,
+      "remaining_qty_kg": 28.5,
+      "safety_stock_kg": 8.0
+    }
+  },
+  {
+    "id": "TN-NON-02",
+    "name": "Chè Nõn Tôm Thượng Hạng Tân Cương",
+    "category": "Chè Thượng Hạng & Đỉnh Cao",
+    "ocop_rating": "5 sao",
+    "origin": "Xã Tân Cương, TP. Thái Nguyên",
+    "picking_standard": "1 tôm 1 lá non liền kề",
+    "price_per_kg": 850000,
+    "unit": "kg",
+    "packaging": [
+      "Túi tráng nhôm 200g",
+      "Túi 500g hút chân không"
+    ],
+    "sensory": "Cánh trà đều đặn màu xanh đen; hương cốm mùa thu nồng nàn; nước trà sánh trong; vị béo bùi đậm đà.",
+    "brewing_guide": {
+      "tea_amount_grams": 8,
+      "water_volume_ml": 200,
+      "water_temp_celsius": "82°C - 85°C",
+      "steeping_seconds": 40,
+      "warning": "Không hãm quá 50 giây sẽ làm nước trà chuyển màu đỏ sẫm và vị chát gắt."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-NON-2026-THU02",
+      "harvest_season": "Vụ Thu 2026",
+      "roast_date": "2026-09-20",
+      "expiry_date": "2027-09-20",
+      "initial_qty_kg": 50.0,
+      "remaining_qty_kg": 38.0,
+      "safety_stock_kg": 10.0
+    }
+  },
+  {
+    "id": "TN-NON-03",
+    "name": "Chè Nõn Tôm Cánh Hạc Tân Cương",
+    "category": "Chè Thượng Hạng & Đỉnh Cao",
+    "ocop_rating": "4 sao",
+    "origin": "Xã Tân Cương, TP. Thái Nguyên",
+    "picking_standard": "1 tôm 1 lá non tuyển chọn",
+    "price_per_kg": 750000,
+    "unit": "kg",
+    "packaging": [
+      "Hộp giấy mỹ thuật 200g",
+      "Túi hút chân không 500g"
+    ],
+    "sensory": "Cánh trà nhẹ và mảnh tựa cánh hạc; hương thơm tinh tế thoảng mùi hoa rừng; vị trà đượm đà dễ uống.",
+    "brewing_guide": {
+      "tea_amount_grams": 7,
+      "water_volume_ml": 200,
+      "water_temp_celsius": "80°C - 83°C",
+      "steeping_seconds": 35,
+      "warning": "Rót hết nước trà ra chén tống sau khi hãm, tránh ngâm bã trà trong ấm."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-NON-2026-HA01",
+      "harvest_season": "Vụ Hạ 2026",
+      "roast_date": "2026-06-18",
+      "expiry_date": "2027-06-18",
+      "initial_qty_kg": 40.0,
+      "remaining_qty_kg": 19.0,
+      "safety_stock_kg": 8.0
+    }
+  },
+  {
+    "id": "TN-NON-04",
+    "name": "Chè Nõn Tôm Hảo Hạng Phúc Trìu",
+    "category": "Chè Thượng Hạng & Đỉnh Cao",
+    "ocop_rating": "4 sao",
+    "origin": "Xã Phúc Trìu, vùng hồ Núi Cốc, Thái Nguyên",
+    "picking_standard": "1 tôm 1 lá non ven sườn đồi hồ Núi Cốc",
+    "price_per_kg": 700000,
+    "unit": "kg",
+    "packaging": [
+      "Túi hút chân không 200g",
+      "Túi 500g"
+    ],
+    "sensory": "Hưởng trọn làn sương hồ Núi Cốc, nước trà xanh biếc mát mắt, vị ngọt sâu lắng, hương thơm cốm ngậy.",
+    "brewing_guide": {
+      "tea_amount_grams": 8,
+      "water_volume_ml": 220,
+      "water_temp_celsius": "82°C - 85°C",
+      "steeping_seconds": 40,
+      "warning": "Nước sôi 100°C sẽ làm cháy diệp lục và mất đi màu xanh ngọc bích của nước trà."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-PT-2026-XUAN02",
+      "harvest_season": "Vụ Xuân 2026",
+      "roast_date": "2026-04-05",
+      "expiry_date": "2027-04-05",
+      "initial_qty_kg": 35.0,
+      "remaining_qty_kg": 16.5,
+      "safety_stock_kg": 6.0
+    }
+  },
+  {
+    "id": "TN-DINH-03",
+    "name": "Chè Đinh Tâm Trà Thái Nguyên",
+    "category": "Chè Thượng Hạng & Đỉnh Cao",
+    "ocop_rating": "5 sao",
+    "origin": "Vùng chè hữu cơ Tân Cương, Thái Nguyên",
+    "picking_standard": "1 đọt đinh trà sao tay thủ công",
+    "price_per_kg": 3000000,
+    "unit": "kg",
+    "packaging": [
+      "Hộp gốm sứ 100g",
+      "Hộp quà biếu 200g"
+    ],
+    "sensory": "Vị trà tròn trịa đầy đặn, tĩnh tâm an thần, cánh trà tuyết trắng li ti, tiền chát êm ái, hậu ngọt bất tận.",
+    "brewing_guide": {
+      "tea_amount_grams": 6,
+      "water_volume_ml": 180,
+      "water_temp_celsius": "80°C - 85°C",
+      "steeping_seconds": 30,
+      "warning": "Thích hợp thưởng trà thiền, không nên dùng trà quá đặc khi đói."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-TAMTRA-2026-THU01",
+      "harvest_season": "Vụ Thu 2026",
+      "roast_date": "2026-08-28",
+      "expiry_date": "2027-08-28",
+      "initial_qty_kg": 12.0,
+      "remaining_qty_kg": 9.0,
+      "safety_stock_kg": 2.5
+    }
+  },
+  {
+    "id": "TN-NON-05",
+    "name": "Chè Nõn Tôm Thượng Ty Vụ Thu",
+    "category": "Chè Thượng Hạng & Đỉnh Cao",
+    "ocop_rating": "5 sao",
+    "origin": "Xã Tân Cương, TP. Thái Nguyên",
+    "picking_standard": "1 tôm 1 lá hái vào chính vụ Thu (tiết heo may)",
+    "price_per_kg": 950000,
+    "unit": "kg",
+    "packaging": [
+      "Túi hút chân không ép kim 200g",
+      "Hộp 500g"
+    ],
+    "sensory": "Vụ Thu là mùa chè đậm đà nhất năm tại Thái Nguyên; nước trà sánh như dầu, hương thơm nồng nàn khó quên.",
+    "brewing_guide": {
+      "tea_amount_grams": 8,
+      "water_volume_ml": 200,
+      "water_temp_celsius": "85°C",
+      "steeping_seconds": 40,
+      "warning": "Uống được 4–5 tuần nước vẫn giữ vị ngọt hậu rõ nét."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-NONTY-2026-THU03",
+      "harvest_season": "Vụ Thu 2026",
+      "roast_date": "2026-10-02",
+      "expiry_date": "2027-10-02",
+      "initial_qty_kg": 30.0,
+      "remaining_qty_kg": 24.0,
+      "safety_stock_kg": 6.0
+    }
+  },
+  {
+    "id": "TN-DINH-04",
+    "name": "Trà Đinh Ngậm Sương Hữu Cơ Tân Cương",
+    "category": "Chè Thượng Hạng & Đỉnh Cao",
+    "ocop_rating": "5 sao",
+    "origin": "Hợp tác xã chè hữu cơ Tân Cương, Thái Nguyên",
+    "picking_standard": "1 tôm ngậm hạt sương đêm, canh tác hữu cơ USDA/VietGAP",
+    "price_per_kg": 1600000,
+    "unit": "kg",
+    "packaging": [
+      "Hộp tre cao cấp 150g",
+      "Túi hút chân không 250g"
+    ],
+    "sensory": "Trà sạch 100% tự nhiên không phân bón hóa học; nước trong xanh biếc; vị ngọt thanh tinh khiết lan tỏa khắp vòm họng.",
+    "brewing_guide": {
+      "tea_amount_grams": 7,
+      "water_volume_ml": 200,
+      "water_temp_celsius": "80°C - 85°C",
+      "steeping_seconds": 35,
+      "warning": "Nên dùng nguồn nước suối khoáng tự nhiên để cảm nhận trọn vẹn vị thanh tao hữu cơ."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-ORGANIC-2026-XUAN01",
+      "harvest_season": "Vụ Xuân 2026",
+      "roast_date": "2026-03-30",
+      "expiry_date": "2027-03-30",
+      "initial_qty_kg": 10.0,
+      "remaining_qty_kg": 7.5,
+      "safety_stock_kg": 2.0
+    }
+  },
+  {
+    "id": "TN-MOC-01",
+    "name": "Chè Móc Câu Đặc Biệt Tân Cương",
+    "category": "Chè Đặc Sản Truyền Thống",
+    "ocop_rating": "4 sao",
+    "origin": "Xã Tân Cương, TP. Thái Nguyên",
+    "picking_standard": "1 tôm 2 lá non liền kề",
+    "price_per_kg": 500000,
+    "unit": "kg",
+    "packaging": [
+      "Túi tráng bạc 200g",
+      "Túi 500g hút chân không"
+    ],
+    "sensory": "Cánh trà xoăn chắc hình chiếc móc câu; nước vàng xanh ánh mật; tiền chát đậm đà, hậu ngọt sâu bền bỉ.",
+    "brewing_guide": {
+      "tea_amount_grams": 8,
+      "water_volume_ml": 250,
+      "water_temp_celsius": "85°C",
+      "steeping_seconds": 45,
+      "warning": "Không dùng nước sôi 100°C làm chè bị đỏ nước và đắng gắt."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-MOC-2026-THU01",
+      "harvest_season": "Vụ Thu 2026",
+      "roast_date": "2026-08-15",
+      "expiry_date": "2027-08-15",
+      "initial_qty_kg": 80.0,
+      "remaining_qty_kg": 45.0,
+      "safety_stock_kg": 15.0
+    }
+  },
+  {
+    "id": "TN-MOC-02",
+    "name": "Chè Móc Câu Thượng Hạng Phúc Xuân",
+    "category": "Chè Đặc Sản Truyền Thống",
+    "ocop_rating": "4 sao",
+    "origin": "Xã Phúc Xuân, TP. Thái Nguyên",
+    "picking_standard": "1 tôm 2 lá vùng đất son Phúc Xuân",
+    "price_per_kg": 450000,
+    "unit": "kg",
+    "packaging": [
+      "Túi 200g",
+      "Túi 500g hút chân không"
+    ],
+    "sensory": "Vị chát đượm tự nhiên của thổ nhưỡng sỏi son, ngọt hậu lan tỏa, hương thơm mộc mạc đặc trưng.",
+    "brewing_guide": {
+      "tea_amount_grams": 8,
+      "water_volume_ml": 250,
+      "water_temp_celsius": "85°C",
+      "steeping_seconds": 40,
+      "warning": "Tráng nhanh ấm trà bằng nước nóng trước khi cho trà vào đánh thức hương thơm."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-PX-2026-XUAN03",
+      "harvest_season": "Vụ Xuân 2026",
+      "roast_date": "2026-04-10",
+      "expiry_date": "2027-04-10",
+      "initial_qty_kg": 60.0,
+      "remaining_qty_kg": 32.0,
+      "safety_stock_kg": 12.0
+    }
+  },
+  {
+    "id": "TN-MOC-03",
+    "name": "Chè Móc Câu Cổ Truyền Tân Cương",
+    "category": "Chè Đặc Sản Truyền Thống",
+    "ocop_rating": "4 sao",
+    "origin": "Xã Tân Cương, TP. Thái Nguyên",
+    "picking_standard": "1 tôm 2 lá non giống chè ta bản địa",
+    "price_per_kg": 400000,
+    "unit": "kg",
+    "packaging": [
+      "Túi hút chân không 500g"
+    ],
+    "sensory": "Vị chát rõ rệt nhưng ngọt hậu rất sâu, nước trà vàng óng ánh hổ phách, lưu giữ hương vị trà cổ xưa.",
+    "brewing_guide": {
+      "tea_amount_grams": 8,
+      "water_volume_ml": 250,
+      "water_temp_celsius": "85°C",
+      "steeping_seconds": 45,
+      "warning": "Thích hợp cho người sành thưởng thức gu trà truyền thống đậm vị."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-COTRUYEN-2026-THU02",
+      "harvest_season": "Vụ Thu 2026",
+      "roast_date": "2026-09-05",
+      "expiry_date": "2027-09-05",
+      "initial_qty_kg": 90.0,
+      "remaining_qty_kg": 55.0,
+      "safety_stock_kg": 15.0
+    }
+  },
+  {
+    "id": "TN-BUP-01",
+    "name": "Trà Búp Tân Cương Truyền Thống",
+    "category": "Chè Đặc Sản Truyền Thống",
+    "ocop_rating": "3 sao",
+    "origin": "Vùng đồi chè Tân Cương, Thái Nguyên",
+    "picking_standard": "1 tôm 2-3 lá non",
+    "price_per_kg": 250000,
+    "unit": "kg",
+    "packaging": [
+      "Túi 500g hút chân không"
+    ],
+    "sensory": "Cánh chè chắc nịch, nước màu vàng mật ong, vị chát đượm ban đầu, ngọt hậu rõ ràng, giá thành hợp lý.",
+    "brewing_guide": {
+      "tea_amount_grams": 8,
+      "water_volume_ml": 300,
+      "water_temp_celsius": "85°C - 90°C",
+      "steeping_seconds": 45,
+      "warning": "Rất thích hợp dùng cho quán nước, gia đình uống trà hàng ngày."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-BUP-2026-XUAN03",
+      "harvest_season": "Vụ Xuân 2026",
+      "roast_date": "2026-04-12",
+      "expiry_date": "2027-04-12",
+      "initial_qty_kg": 120.0,
+      "remaining_qty_kg": 64.0,
+      "safety_stock_kg": 20.0
+    }
+  },
+  {
+    "id": "TN-BUP-02",
+    "name": "Trà Búp Thượng Hạng Tân Cương",
+    "category": "Chè Đặc Sản Truyền Thống",
+    "ocop_rating": "3 sao",
+    "origin": "Xã Tân Cương, TP. Thái Nguyên",
+    "picking_standard": "1 tôm 2 lá tươi non đều đặn",
+    "price_per_kg": 300000,
+    "unit": "kg",
+    "packaging": [
+      "Túi 200g",
+      "Túi 500g hút chân không"
+    ],
+    "sensory": "Nước vàng xanh tươi sáng, vị chát thanh dịu hơn trà búp thông thường, hương thơm mộc thoang thoảng.",
+    "brewing_guide": {
+      "tea_amount_grams": 8,
+      "water_volume_ml": 250,
+      "water_temp_celsius": "85°C",
+      "steeping_seconds": 40,
+      "warning": "Bảo quản nơi khô ráo, tránh ánh sáng mặt trời trực tiếp."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-BUP-2026-THU01",
+      "harvest_season": "Vụ Thu 2026",
+      "roast_date": "2026-08-30",
+      "expiry_date": "2027-08-30",
+      "initial_qty_kg": 100.0,
+      "remaining_qty_kg": 50.0,
+      "safety_stock_kg": 20.0
+    }
+  },
+  {
+    "id": "TN-LAI-01",
+    "name": "Trà Cành Lai Tân Cương F1",
+    "category": "Chè Đặc Sản Truyền Thống",
+    "ocop_rating": "4 sao",
+    "origin": "Đồi chè giống mới Tân Cương, Thái Nguyên",
+    "picking_standard": "1 tôm 1-2 lá giống chè lai chọn lọc F1",
+    "price_per_kg": 380000,
+    "unit": "kg",
+    "packaging": [
+      "Túi 200g tráng nhôm",
+      "Túi 500g"
+    ],
+    "sensory": "Cánh chè mập mạp xanh mướt, nước xanh biếc bắt mắt, vị ngọt đậm dịu mát, rất được ưa chuộng tại miền Nam.",
+    "brewing_guide": {
+      "tea_amount_grams": 7,
+      "water_volume_ml": 200,
+      "water_temp_celsius": "80°C - 85°C",
+      "steeping_seconds": 35,
+      "warning": "Không dùng nước máy có mùi clo để pha trà, làm mất màu xanh ngọc."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-LAI-2026-XUAN04",
+      "harvest_season": "Vụ Xuân 2026",
+      "roast_date": "2026-05-10",
+      "expiry_date": "2027-05-10",
+      "initial_qty_kg": 70.0,
+      "remaining_qty_kg": 35.0,
+      "safety_stock_kg": 15.0
+    }
+  },
+  {
+    "id": "TN-LONGVAN-01",
+    "name": "Trà Long Vân Tân Cương Hữu Cơ",
+    "category": "Chè Đặc Sản Truyền Thống",
+    "ocop_rating": "4 sao",
+    "origin": "Xã Tân Cương, TP. Thái Nguyên",
+    "picking_standard": "1 tôm 1 lá giống chè nhập nội Long Vân",
+    "price_per_kg": 650000,
+    "unit": "kg",
+    "packaging": [
+      "Hộp giấy 200g",
+      "Túi hút chân không 500g"
+    ],
+    "sensory": "Hương thơm tựa mùi hoa lan hòa quyện hương cốm non, tiền vị êm ái không chát, hậu ngọt ngào sâu lắng.",
+    "brewing_guide": {
+      "tea_amount_grams": 7,
+      "water_volume_ml": 200,
+      "water_temp_celsius": "80°C - 83°C",
+      "steeping_seconds": 35,
+      "warning": "Nhiệt độ nước trên 85°C sẽ làm bay mất hương thơm hoa lan tự nhiên."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-LONGVAN-2026-THU01",
+      "harvest_season": "Vụ Thu 2026",
+      "roast_date": "2026-09-18",
+      "expiry_date": "2027-09-18",
+      "initial_qty_kg": 40.0,
+      "remaining_qty_kg": 22.0,
+      "safety_stock_kg": 8.0
+    }
+  },
+  {
+    "id": "TN-COTHU-01",
+    "name": "Trà Búp Cổ Thụ Đồi Chè Thái Nguyên",
+    "category": "Chè Đặc Sản Truyền Thống",
+    "ocop_rating": "4 sao",
+    "origin": "Đồi chè trung du cổ trên 50 năm tuổi tại Thái Nguyên",
+    "picking_standard": "Búp chè non từ các gốc chè trung du cổ thụ",
+    "price_per_kg": 550000,
+    "unit": "kg",
+    "packaging": [
+      "Túi giấy kraft 250g",
+      "Hộp 500g"
+    ],
+    "sensory": "Cánh chè to chắc, nước trà vàng sánh đượm, vị trà trầm ấm vững chãi, hậu vị ngọt kéo dài cả giờ sau khi uống.",
+    "brewing_guide": {
+      "tea_amount_grams": 8,
+      "water_volume_ml": 250,
+      "water_temp_celsius": "85°C",
+      "steeping_seconds": 45,
+      "warning": "Nên dùng ấm tử sa để lưu giữ trọn vẹn chất khoáng của chè cổ thụ."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-COTHU-2026-XUAN01",
+      "harvest_season": "Vụ Xuân 2026",
+      "roast_date": "2026-04-02",
+      "expiry_date": "2027-04-02",
+      "initial_qty_kg": 50.0,
+      "remaining_qty_kg": 27.0,
+      "safety_stock_kg": 10.0
+    }
+  },
+  {
+    "id": "TN-XANH-01",
+    "name": "Chè Xanh Tự Nhiên Tân Cương Vụ Xuân",
+    "category": "Chè Đặc Sản Truyền Thống",
+    "ocop_rating": "3 sao",
+    "origin": "Xã Tân Cương, TP. Thái Nguyên",
+    "picking_standard": "1 tôm 2 lá tươi non vụ xuân",
+    "price_per_kg": 350000,
+    "unit": "kg",
+    "packaging": [
+      "Túi 500g hút chân không"
+    ],
+    "sensory": "Hương xuân tươi mới thanh mát, màu nước trà xanh ánh non, vị tiền chát thanh thoát ngọt hậu dịu mát.",
+    "brewing_guide": {
+      "tea_amount_grams": 8,
+      "water_volume_ml": 250,
+      "water_temp_celsius": "82°C - 85°C",
+      "steeping_seconds": 40,
+      "warning": "Không để túi chè bị hở không khí sau khi mở bao bì."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-XANH-2026-XUAN02",
+      "harvest_season": "Vụ Xuân 2026",
+      "roast_date": "2026-04-20",
+      "expiry_date": "2027-04-20",
+      "initial_qty_kg": 85.0,
+      "remaining_qty_kg": 40.0,
+      "safety_stock_kg": 15.0
+    }
+  },
+  {
+    "id": "TN-HOA-SEN-01",
+    "name": "Trà Sen Bách Diệp Tân Cương Thượng Hạng",
+    "category": "Trà Ướp Hoa Tự Nhiên & Biến Tấu",
+    "ocop_rating": "4 sao",
+    "origin": "Tân Cương, Thái Nguyên (Trà nõn tôm ướp gạo sen)",
+    "picking_standard": "Trà Đinh/Nõn Tôm ướp gạo sen bách diệp tự nhiên",
+    "price_per_kg": 4200000,
+    "unit": "kg",
+    "packaging": [
+      "Hộp quà gốm sứ 100g",
+      "Hộp thiếc cao cấp 200g"
+    ],
+    "sensory": "Hương thơm thanh tao ngát ngào của hoa sen bách diệp hòa quyện cùng vị ngọt bùi béo ngậy của chè búp Tân Cương.",
+    "brewing_guide": {
+      "tea_amount_grams": 6,
+      "water_volume_ml": 200,
+      "water_temp_celsius": "80°C - 82°C",
+      "steeping_seconds": 30,
+      "warning": "Nhiệt độ nước trên 85°C sẽ làm bay mất tinh dầu sen tự nhiên."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-SEN-2026-HA01",
+      "harvest_season": "Vụ Hạ 2026 (Mùa sen)",
+      "roast_date": "2026-06-25",
+      "expiry_date": "2027-06-25",
+      "initial_qty_kg": 8.0,
+      "remaining_qty_kg": 3.2,
+      "safety_stock_kg": 2.0
+    }
+  },
+  {
+    "id": "TN-HOA-NHAI-01",
+    "name": "Trà Ướp Hoa Nhài Tự Nhiên Tân Cương",
+    "category": "Trà Ướp Hoa Tự Nhiên & Biến Tấu",
+    "ocop_rating": "4 sao",
+    "origin": "Xã Tân Cương, TP. Thái Nguyên",
+    "picking_standard": "Chè Nõn Tôm ướp hoa nhài quế tự nhiên",
+    "price_per_kg": 650000,
+    "unit": "kg",
+    "packaging": [
+      "Túi 200g",
+      "Hộp thiếc 250g"
+    ],
+    "sensory": "Hương hoa nhài tự nhiên thơm ngát dịu dàng, vị trà đượm ngọt thanh, làm say lòng phái nữ và người yêu trà ướp hoa.",
+    "brewing_guide": {
+      "tea_amount_grams": 7,
+      "water_volume_ml": 200,
+      "water_temp_celsius": "80°C - 83°C",
+      "steeping_seconds": 35,
+      "warning": "Tránh dùng nước quá sôi làm nồng mùi hoa."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-NHAI-2026-HA02",
+      "harvest_season": "Vụ Hạ 2026",
+      "roast_date": "2026-07-15",
+      "expiry_date": "2027-07-15",
+      "initial_qty_kg": 25.0,
+      "remaining_qty_kg": 15.0,
+      "safety_stock_kg": 5.0
+    }
+  },
+  {
+    "id": "TN-HOA-BUOI-01",
+    "name": "Trà Ướp Hoa Bưởi Cổ Truyền Tân Cương",
+    "category": "Trà Ướp Hoa Tự Nhiên & Biến Tấu",
+    "ocop_rating": "3 sao",
+    "origin": "Xã Tân Cương, TP. Thái Nguyên",
+    "picking_standard": "Chè Móc Câu ướp cánh hoa bưởi tháng Ba",
+    "price_per_kg": 550000,
+    "unit": "kg",
+    "packaging": [
+      "Túi hút chân không 250g",
+      "Túi 500g"
+    ],
+    "sensory": "Hương hoa bưởi mùa xuân nồng nàn quyến rũ, vị tiền chát đậm đà, giải nhiệt và thư giãn tinh thần.",
+    "brewing_guide": {
+      "tea_amount_grams": 8,
+      "water_volume_ml": 220,
+      "water_temp_celsius": "82°C - 85°C",
+      "steeping_seconds": 40,
+      "warning": "Bảo quản kín khí sau mỗi lần lấy trà."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-BUOI-2026-XUAN01",
+      "harvest_season": "Vụ Xuân 2026",
+      "roast_date": "2026-03-20",
+      "expiry_date": "2027-03-20",
+      "initial_qty_kg": 20.0,
+      "remaining_qty_kg": 8.5,
+      "safety_stock_kg": 4.0
+    }
+  },
+  {
+    "id": "TN-HONGTRA-01",
+    "name": "Hồng Trà Thái Nguyên Lên Men Tự Nhiên",
+    "category": "Trà Ướp Hoa Tự Nhiên & Biến Tấu",
+    "ocop_rating": "4 sao",
+    "origin": "Vùng chè Tân Cương, Thái Nguyên",
+    "picking_standard": "Búp chè non lên men oxy hóa hoàn toàn 100%",
+    "price_per_kg": 600000,
+    "unit": "kg",
+    "packaging": [
+      "Hộp giấy 250g",
+      "Túi 500g"
+    ],
+    "sensory": "Nước trà màu đỏ hổ phách lộng lẫy; hương mật ong và trái cây chín ngọt lịm; hoàn toàn không chát, tốt cho tiêu hóa.",
+    "brewing_guide": {
+      "tea_amount_grams": 6,
+      "water_volume_ml": 200,
+      "water_temp_celsius": "90°C - 95°C",
+      "steeping_seconds": 45,
+      "warning": "Hồng trà lên men chịu được nhiệt độ nước cao hơn chè xanh truyền thống."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-HONGTRA-2026-THU01",
+      "harvest_season": "Vụ Thu 2026",
+      "roast_date": "2026-09-25",
+      "expiry_date": "2027-09-25",
+      "initial_qty_kg": 30.0,
+      "remaining_qty_kg": 18.0,
+      "safety_stock_kg": 5.0
+    }
+  },
+  {
+    "id": "TN-MATCHA-01",
+    "name": "Bột Matcha Trà Xanh Búp Non Tân Cương",
+    "category": "Trà Ướp Hoa Tự Nhiên & Biến Tấu",
+    "ocop_rating": "3 sao",
+    "origin": "Xã Tân Cương, TP. Thái Nguyên",
+    "picking_standard": "Búp chè che râm nghiền mịn bằng cối đá",
+    "price_per_kg": 750000,
+    "unit": "kg",
+    "packaging": [
+      "Hũ thủy tinh 100g",
+      "Túi zip 500g"
+    ],
+    "sensory": "Bột mịn tơi màu xanh ngọc bích sáng, vị ngậy bùi umami, giàu hàm lượng chất chống oxy hóa EGCG.",
+    "brewing_guide": {
+      "tea_amount_grams": 3,
+      "water_volume_ml": 100,
+      "water_temp_celsius": "75°C - 80°C",
+      "steeping_seconds": 20,
+      "warning": "Dùng chổi chasen đánh tan bột bằng nước ấm 75°C, không dùng nước sôi làm mất màu xanh."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-MATCHA-2026-XUAN01",
+      "harvest_season": "Vụ Xuân 2026",
+      "roast_date": "2026-04-18",
+      "expiry_date": "2027-04-18",
+      "initial_qty_kg": 20.0,
+      "remaining_qty_kg": 11.0,
+      "safety_stock_kg": 5.0
+    }
+  },
+  {
+    "id": "TN-BOX-SONGHY-01",
+    "name": "Hộp Quà Gỗ Trà Đinh Song Hỷ Tân Cương",
+    "category": "Bộ Hộp Quà Biếu Cao Cấp",
+    "ocop_rating": "5 sao",
+    "origin": "Đặc sản Chè OCOP Thái Nguyên",
+    "picking_standard": "Set gồm 2 hũ 200g Chè Đinh Ngọc thượng hạng đựng trong hộp gỗ gõ đỏ",
+    "price_per_kg": 1800000,
+    "unit": "hộp",
+    "packaging": [
+      "Hộp gỗ gõ đỏ chạm khắc hoa văn, khóa đồng cổ điển"
+    ],
+    "sensory": "Hương thơm cốm non đệ nhất danh trà; bao bì tinh xảo tôn vinh giá trị quà tặng ngoại giao và gia tộc.",
+    "brewing_guide": {
+      "tea_amount_grams": 7,
+      "water_volume_ml": 200,
+      "water_temp_celsius": "80°C - 85°C",
+      "steeping_seconds": 35,
+      "warning": "Kèm túi giấy sang trọng và hướng dẫn pha trà chuẩn nghệ nhân."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-BOX-SONGHY-2026-THU01",
+      "harvest_season": "Vụ Thu 2026",
+      "roast_date": "2026-10-10",
+      "expiry_date": "2027-10-10",
+      "initial_qty_kg": 30.0,
+      "remaining_qty_kg": 18.0,
+      "safety_stock_kg": 5.0
+    }
+  },
+  {
+    "id": "TN-BOX-TRONGDONG-01",
+    "name": "Hộp Quà Trống Đồng Trà Nõn Tôm Ép Kim",
+    "category": "Bộ Hộp Quà Biếu Cao Cấp",
+    "ocop_rating": "5 sao",
+    "origin": "Đặc sản Chè OCOP Thái Nguyên",
+    "picking_standard": "Set 500g Chè Nõn Tôm OCOP 5 sao (2 hũ thiếc 250g) ép kim họa tiết Trống Đồng",
+    "price_per_kg": 950000,
+    "unit": "hộp",
+    "packaging": [
+      "Hộp cứng phủ gân dập nổi ép kim nhũ vàng, 2 hũ thiếc kín khí"
+    ],
+    "sensory": "Đẳng cấp quà biếu doanh nghiệp và hội nghị cao cấp; chất trà nõn tôm ngọt bùi hương cốm đỉnh cao.",
+    "brewing_guide": {
+      "tea_amount_grams": 8,
+      "water_volume_ml": 200,
+      "water_temp_celsius": "82°C - 85°C",
+      "steeping_seconds": 40,
+      "warning": "Hãm nước 85°C để giữ trọn màu xanh ngọc bích của chén trà mừng xuân."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-BOX-TRONGDONG-2026-THU01",
+      "harvest_season": "Vụ Thu 2026",
+      "roast_date": "2026-10-05",
+      "expiry_date": "2027-10-05",
+      "initial_qty_kg": 50.0,
+      "remaining_qty_kg": 32.0,
+      "safety_stock_kg": 10.0
+    }
+  },
+  {
+    "id": "TN-BOX-TUQUY-01",
+    "name": "Set Trà Thái Nguyên Tứ Quý (Đinh - Nõn - Móc - Búp)",
+    "category": "Bộ Hộp Quà Biếu Cao Cấp",
+    "ocop_rating": "5 sao",
+    "origin": "Thái Nguyên (Tổng hợp 4 dòng trà tinh hoa)",
+    "picking_standard": "Bộ 4 hũ thiếc 100g gồm: 1 hũ Chè Đinh, 1 hũ Chè Nõn, 1 hũ Chè Móc Câu, 1 hũ Trà Sen",
+    "price_per_kg": 1200000,
+    "unit": "hộp",
+    "packaging": [
+      "Hộp quà gập nam châm bọc lụa vàng, 4 hũ thiếc riêng biệt"
+    ],
+    "sensory": "Trọn vẹn 4 cung bậc hương vị đệ nhất danh trà: từ béo ngậy Chè Đinh đến thơm ngát Trà Sen thanh tao.",
+    "brewing_guide": {
+      "tea_amount_grams": 7,
+      "water_volume_ml": 200,
+      "water_temp_celsius": "80°C - 85°C",
+      "steeping_seconds": 35,
+      "warning": "Mỗi hũ có thẻ thông số pha riêng biệt kèm theo hộp."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-BOX-TUQUY-2026-THU02",
+      "harvest_season": "Vụ Thu 2026",
+      "roast_date": "2026-10-15",
+      "expiry_date": "2027-10-15",
+      "initial_qty_kg": 40.0,
+      "remaining_qty_kg": 25.0,
+      "safety_stock_kg": 8.0
+    }
+  },
+  {
+    "id": "TN-BOX-TRIKY-01",
+    "name": "Hộp Quà Trà Tri Kỷ Tân Cương Kèm Ấm Tử Sa",
+    "category": "Bộ Hộp Quà Biếu Cao Cấp",
+    "ocop_rating": "5 sao",
+    "origin": "Xã Tân Cương, TP. Thái Nguyên",
+    "picking_standard": "500g Chè Đinh Ngọc OCOP 5 sao kèm 1 ấm pha trà Tử Sa cao cấp",
+    "price_per_kg": 2600000,
+    "unit": "hộp",
+    "packaging": [
+      "Hộp da sang trọng bọc nhung, ấm tử sa và chén tống cao cấp"
+    ],
+    "sensory": "Món quà thượng phẩm gắn kết thâm giao tri kỷ; hội tụ đầy đủ trà ngon và đồ pha chuẩn nghệ thuật trà đạo.",
+    "brewing_guide": {
+      "tea_amount_grams": 7,
+      "water_volume_ml": 200,
+      "water_temp_celsius": "80°C - 85°C",
+      "steeping_seconds": 35,
+      "warning": "Ấm tử sa cần tráng nước sôi nóng trước khi cho trà vào pha."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-BOX-TRIKY-2026-THU01",
+      "harvest_season": "Vụ Thu 2026",
+      "roast_date": "2026-09-30",
+      "expiry_date": "2027-09-30",
+      "initial_qty_kg": 20.0,
+      "remaining_qty_kg": 11.0,
+      "safety_stock_kg": 4.0
+    }
+  },
+  {
+    "id": "TN-BOX-PHUQUY-01",
+    "name": "Hộp Quà Trà Bát Giác Phú Quý Tân Cương",
+    "category": "Bộ Hộp Quà Biếu Cao Cấp",
+    "ocop_rating": "4 sao",
+    "origin": "Vùng chè Tân Cương, Thái Nguyên",
+    "picking_standard": "Hộp bát giác phong thủy chứa 400g Chè Nõn Tôm thượng hạng",
+    "price_per_kg": 800000,
+    "unit": "hộp",
+    "packaging": [
+      "Hộp bát giác sơn mài đỏ may mắn, 4 túi hút chân không 100g"
+    ],
+    "sensory": "Biểu trưng cho may mắn tài lộc đầu năm mới; trà thơm ngát hương cốm, vị ngọt hậu bền lâu.",
+    "brewing_guide": {
+      "tea_amount_grams": 8,
+      "water_volume_ml": 200,
+      "water_temp_celsius": "82°C - 85°C",
+      "steeping_seconds": 40,
+      "warning": "Hộp quà may mắn đầu năm, thích hợp làm quà tặng gia đình người thân."
+    },
+    "batch_info": {
+      "batch_id": "BATCH-BOX-PHUQUY-2026-THU01",
+      "harvest_season": "Vụ Thu 2026",
+      "roast_date": "2026-10-08",
+      "expiry_date": "2027-10-08",
+      "initial_qty_kg": 35.0,
+      "remaining_qty_kg": 20.0,
+      "safety_stock_kg": 6.0
+    }
+  }
+]

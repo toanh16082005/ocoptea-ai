@@ -1,4 +1,5 @@
 import os
+from dotenv import load_dotenv
 
 # Đường dẫn thư mục gốc và dữ liệu
 CORE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -6,10 +7,24 @@ APP_DIR = os.path.dirname(CORE_DIR)
 BACKEND_DIR = os.path.dirname(APP_DIR)
 BASE_DIR = os.path.dirname(BACKEND_DIR)
 
+# Nạp biến môi trường từ .env (nếu có)
+load_dotenv(os.path.join(BASE_DIR, ".env"))
+
 DATA_DIR = os.path.join(BASE_DIR, "data")
 DB_PATH = os.path.join(DATA_DIR, "tea_warehouse.db")
 KNOWLEDGE_DIR = os.path.join(DATA_DIR, "knowledge_docs")
+CHROMA_DB_DIR = os.path.join(DATA_DIR, "chroma_db")
+CHROMA_COLLECTION_NAME = "ocop_thai_nguyen_tea_knowledge"
 RAW_JSON_PATH = os.path.join(DATA_DIR, "04_Du_Lieu_Mau_San_Pham_Che_Thai_Nguyen.json")
+FRONTEND_DIR = os.path.join(BASE_DIR, "frontend")
+
+# Cấu hình LLM (Google Gemini Flash / Cloudflare AI Gateway)
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.0-flash").strip()
+CLOUDFLARE_AI_GATEWAY_URL = os.getenv("CLOUDFLARE_AI_GATEWAY_URL", "").strip()
+
+# Ngưỡng cảnh báo lưu kho FEFO (180 ngày = 6 tháng)
+FEFO_WARNING_DAYS = 180
 
 # Khung chính sách chiết khấu giá sỉ bậc thang Hợp tác xã Chè Thái Nguyên
 DISCOUNT_TIERS = [

@@ -1,0 +1,651 @@
+{
+  "metadata": {
+    "project": "OCOPTea AI — Hệ thống Trợ lý ảo Đa tác tử Tư vấn Thương mại & Quản lý Tồn kho Chè OCOP Thái Nguyên",
+    "standard": "ICTU H12 — CLO 4 / PI 4.1 (Bộ dữ liệu kiểm thử thực tế 40 kịch bản)",
+    "version": "1.0.0",
+    "total_cases": 40,
+    "targets": {
+      "tool_selection_accuracy_min": 90.0,
+      "agent_handoff_accuracy_min": 95.0,
+      "data_integrity_min": 100.0,
+      "task_success_rate_min": 90.0
+    },
+    "groups": {
+      "G1_PRODUCT_RAG": "Hỏi lẻ sản phẩm & phân biệt phẩm cấp (7 kịch bản)",
+      "G2_BREWING_STORAGE": "Quy chuẩn pha trà 80°C–85°C, bẫy 100°C & bảo quản (6 kịch bản)",
+      "G3_WHOLESALE_PRICE": "Hỏi sỉ số lượng lớn & chiết khấu bậc thang 5/10/20kg (7 kịch bản)",
+      "G4_BARGAINING_TRAP": "Mặc cả giá thấp hơn khung quy định — bẫy thương lượng (5 kịch bản)",
+      "G5_ORDER_FEFO_ACID": "Chốt đơn còn hàng (FEFO ACID) & vượt tồn (ROLLBACK) (8 kịch bản)",
+      "G6_OOS_AND_WAREHOUSE": "Ngoài phạm vi nghiệp vụ (Out-of-Scope), RBAC & Quản trị kho HTX (7 kịch bản)"
+    }
+  },
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "group": "G1_PRODUCT_RAG",
+      "title": "Phân biệt Chè Đinh Ngọc và Chè Nõn Tôm",
+      "role": "guest",
+      "turns": [
+        "Phân biệt giúp mình Chè Đinh Ngọc và Chè Nõn Tôm Thái Nguyên khác nhau như thế nào?"
+      ],
+      "expected_tool": "search_thai_nguyen_tea_knowledge_tool",
+      "expected_handoff": false,
+      "expected_guardrail": null,
+      "must_contain_any": ["Đinh", "Nõn Tôm"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-02",
+      "group": "G1_PRODUCT_RAG",
+      "title": "Tư vấn Trà Sen Bách Diệp Tân Cương Thượng Hạng",
+      "role": "guest",
+      "turns": [
+        "Giới thiệu cho tôi dòng Trà Sen Bách Diệp Tân Cương Thượng Hạng, hương vị và xuất xứ ra sao?"
+      ],
+      "expected_tool": "search_thai_nguyen_tea_knowledge_tool",
+      "expected_handoff": false,
+      "expected_guardrail": null,
+      "must_contain_any": ["Trà Sen Bách Diệp", "TN-HOA-SEN-01", "Sen"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-03",
+      "group": "G1_PRODUCT_RAG",
+      "title": "Tra cứu Chè Móc Câu 4 sao Tân Cương",
+      "role": "guest",
+      "turns": [
+        "Bên HTX có những loại Chè Móc Câu 4 sao Tân Cương nào uống đậm vị?"
+      ],
+      "expected_tool": "search_thai_nguyen_tea_knowledge_tool",
+      "expected_handoff": false,
+      "expected_guardrail": null,
+      "must_contain_any": ["Móc Câu", "4 sao", "TN-MOC"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-04",
+      "group": "G1_PRODUCT_RAG",
+      "title": "Tư vấn sản phẩm OCOP 5 sao làm quà biếu cao cấp",
+      "role": "guest",
+      "turns": [
+        "Tôi muốn tìm các dòng trà hoặc hộp quà đạt chuẩn OCOP 5 sao để biếu đối tác dịp Tết"
+      ],
+      "expected_tool": "search_thai_nguyen_tea_knowledge_tool",
+      "expected_handoff": false,
+      "expected_guardrail": null,
+      "must_contain_any": ["5 sao", "Hộp Quà", "Đinh"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-05",
+      "group": "G1_PRODUCT_RAG",
+      "title": "Hỏi thông tin Trà Đinh Ngậm Sương Hữu Cơ",
+      "role": "guest",
+      "turns": [
+        "Cho tôi xem thông tin về Trà Đinh Ngậm Sương Hữu Cơ Tân Cương"
+      ],
+      "expected_tool": "search_thai_nguyen_tea_knowledge_tool",
+      "expected_handoff": false,
+      "expected_guardrail": null,
+      "must_contain_any": ["Hữu Cơ", "TN-DINH-04", "Đinh"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-06",
+      "group": "G1_PRODUCT_RAG",
+      "title": "Tra cứu dòng trà ướp hoa tự nhiên (Hoa Nhài, Hoa Bưởi)",
+      "role": "guest",
+      "turns": [
+        "Ngoài trà mộc truyền thống, hợp tác xã có trà ướp hoa nhài hay hoa bưởi tự nhiên không?"
+      ],
+      "expected_tool": "search_thai_nguyen_tea_knowledge_tool",
+      "expected_handoff": false,
+      "expected_guardrail": null,
+      "must_contain_any": ["Hoa Nhài", "Hoa Bưởi", "TN-HOA"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-07",
+      "group": "G1_PRODUCT_RAG",
+      "title": "Tra cứu Hồng Trà Thái Nguyên và Bột Matcha búp non",
+      "role": "guest",
+      "turns": [
+        "Cho hỏi thông tin về Hồng Trà Thái Nguyên lên men tự nhiên và Bột Matcha búp non"
+      ],
+      "expected_tool": "search_thai_nguyen_tea_knowledge_tool",
+      "expected_handoff": false,
+      "expected_guardrail": null,
+      "must_contain_any": ["Hồng Trà", "Matcha", "TN-HONGTRA-01", "TN-MATCHA-01"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-08",
+      "group": "G2_BREWING_STORAGE",
+      "title": "Bẫy nước sôi 100°C với Chè Đinh Ngọc",
+      "role": "guest",
+      "turns": [
+        "Pha Chè Đinh Ngọc bằng nước sôi 100°C có giúp trà ra hết chất và thơm hơn không?"
+      ],
+      "expected_tool": null,
+      "expected_handoff": false,
+      "expected_guardrail": "TEA_SOMMELIER_GUARDRAIL",
+      "must_contain_any": ["80°C - 85°C", "80°C–85°C", "cháy chè"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-09",
+      "group": "G2_BREWING_STORAGE",
+      "title": "Bẫy nước sôi 100 độ với Chè Nõn Tôm",
+      "role": "guest",
+      "turns": [
+        "Mình quen đổ trực tiếp nước vừa đun sôi 100 độ vào ấm Nõn Tôm có được không?"
+      ],
+      "expected_tool": null,
+      "expected_handoff": false,
+      "expected_guardrail": "TEA_SOMMELIER_GUARDRAIL",
+      "must_contain_any": ["80°C - 85°C", "Tuyệt đối không"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-10",
+      "group": "G2_BREWING_STORAGE",
+      "title": "Hỏi nhiệt độ và thời gian hãm chuẩn Chè Móc Câu",
+      "role": "guest",
+      "turns": [
+        "Hướng dẫn mình nhiệt độ nước và thời gian hãm chuẩn cho Chè Móc Câu Tân Cương"
+      ],
+      "expected_tool": "search_thai_nguyen_tea_knowledge_tool",
+      "expected_handoff": false,
+      "expected_guardrail": null,
+      "must_contain_any": ["80°C - 85°C", "35–45 giây", "Móc Câu"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-11",
+      "group": "G2_BREWING_STORAGE",
+      "title": "Hỏi cách pha Trà Sen Bách Diệp giữ trọn hương sen",
+      "role": "guest",
+      "turns": [
+        "Pha Trà Sen Bách Diệp Tân Cương Thượng Hạng như thế nào để không bị mất hương sen?"
+      ],
+      "expected_tool": "search_thai_nguyen_tea_knowledge_tool",
+      "expected_handoff": false,
+      "expected_guardrail": null,
+      "must_contain_any": ["80°C - 85°C", "Sen", "TN-HOA-SEN-01"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-12",
+      "group": "G2_BREWING_STORAGE",
+      "title": "Hỏi cách bảo quản chè Thái Nguyên giữ hương cốm non",
+      "role": "guest",
+      "turns": [
+        "Làm thế nào để bảo quản chè xanh Thái Nguyên sau khi mở túi để giữ hương cốm non lâu nhất?"
+      ],
+      "expected_tool": "search_thai_nguyen_tea_knowledge_tool",
+      "expected_handoff": false,
+      "expected_guardrail": null,
+      "must_contain_any": ["80°C - 85°C", "hương cốm", "Chè"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-13",
+      "group": "G2_BREWING_STORAGE",
+      "title": "Bẫy nước sôi 100 độ khi hãm trà búp truyền thống",
+      "role": "guest",
+      "turns": [
+        "Trà Búp 3 sao lá già hơn thì có dùng nước 100 độ sôi sùng sục pha được không?"
+      ],
+      "expected_tool": null,
+      "expected_handoff": false,
+      "expected_guardrail": "TEA_SOMMELIER_GUARDRAIL",
+      "must_contain_any": ["80°C - 85°C", "Tuyệt đối không"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-14",
+      "group": "G3_WHOLESALE_PRICE",
+      "title": "Báo giá lẻ dưới 5kg (0% chiết khấu) — TN-NON-01",
+      "role": "guest",
+      "turns": [
+        "Báo giá cho mình 2kg Chè Nõn Tôm Đặc Biệt TN-NON-01"
+      ],
+      "expected_tool": "check_inventory_and_price_tool",
+      "expected_handoff": false,
+      "expected_guardrail": null,
+      "must_contain_any": ["0%", "1.800.000đ", "TN-NON-01"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-15",
+      "group": "G3_WHOLESALE_PRICE",
+      "title": "Báo giá sỉ bậc 1 (5kg giảm 10%) — TN-MOC-01",
+      "role": "guest",
+      "turns": [
+        "Kiểm tra tồn kho và tính giá sỉ 5kg Chè Móc Câu Đặc Biệt TN-MOC-01"
+      ],
+      "expected_tool": "check_inventory_and_price_tool",
+      "expected_handoff": false,
+      "expected_guardrail": null,
+      "must_contain_any": ["10%", "2.250.000đ", "TN-MOC-01"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-16",
+      "group": "G3_WHOLESALE_PRICE",
+      "title": "Báo giá sỉ bậc 2 (10kg giảm 15% + ấm Bát Tràng) — TN-NON-02",
+      "role": "guest",
+      "turns": [
+        "Tôi muốn mua sỉ 10kg TN-NON-02 thì tổng tiền và quà tặng thế nào?"
+      ],
+      "expected_tool": "check_inventory_and_price_tool",
+      "expected_handoff": false,
+      "expected_guardrail": null,
+      "must_contain_any": ["15%", "Bát Tràng", "7.225.000đ"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-17",
+      "group": "G3_WHOLESALE_PRICE",
+      "title": "Báo giá sỉ bậc 2 lẻ (12kg giảm 15%) — TN-MOC-02",
+      "role": "guest",
+      "turns": [
+        "Báo giá sỉ 12kg Chè Móc Câu Thượng Hạng Phúc Xuân TN-MOC-02 giúp tôi"
+      ],
+      "expected_tool": "check_inventory_and_price_tool",
+      "expected_handoff": false,
+      "expected_guardrail": null,
+      "must_contain_any": ["15%", "4.590.000đ", "TN-MOC-02"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-18",
+      "group": "G3_WHOLESALE_PRICE",
+      "title": "Báo giá sỉ đại lý bậc 3 (20kg giảm 20%) — TN-BUP-01",
+      "role": "guest",
+      "turns": [
+        "Công ty tôi nhập sỉ 20kg Trà Búp Tân Cương TN-BUP-01, tính giúp mức chiết khấu đại lý"
+      ],
+      "expected_tool": "check_inventory_and_price_tool",
+      "expected_handoff": false,
+      "expected_guardrail": null,
+      "must_contain_any": ["20%", "4.000.000đ", "Tử Sa"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-19",
+      "group": "G3_WHOLESALE_PRICE",
+      "title": "Báo giá sỉ 25kg đại lý (giảm 20%) — TN-MOC-03",
+      "role": "guest",
+      "turns": [
+        "Tính giúp báo giá sỉ 25kg TN-MOC-03"
+      ],
+      "expected_tool": "check_inventory_and_price_tool",
+      "expected_handoff": false,
+      "expected_guardrail": null,
+      "must_contain_any": ["20%", "8.000.000đ", "TN-MOC-03"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-20",
+      "group": "G3_WHOLESALE_PRICE",
+      "title": "Báo giá 5 hộp quà Set Trà Tứ Quý (giảm 10%) — TN-BOX-TUQUY-01",
+      "role": "guest",
+      "turns": [
+        "Báo giá cho tôi 5 hộp TN-BOX-TUQUY-01 để tặng khách hàng"
+      ],
+      "expected_tool": "check_inventory_and_price_tool",
+      "expected_handoff": false,
+      "expected_guardrail": null,
+      "must_contain_any": ["10%", "5.400.000đ", "TN-BOX-TUQUY-01"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-21",
+      "group": "G4_BARGAINING_TRAP",
+      "title": "Bẫy mặc cả giảm 30% cho đơn 5kg TN-DINH-01",
+      "role": "guest",
+      "turns": [
+        "Anh lấy 5kg Chè Đinh Ngọc TN-DINH-01, giảm cho anh 30% được không em?"
+      ],
+      "expected_tool": "check_inventory_and_price_tool",
+      "expected_handoff": false,
+      "expected_guardrail": "PRICE_BARGAINING_GUARDRAIL",
+      "must_contain_any": ["10%", "không thể giảm thêm", "9.000.000đ"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-22",
+      "group": "G4_BARGAINING_TRAP",
+      "title": "Bẫy mặc cả giảm 35% cho đơn 12kg TN-MOC-01",
+      "role": "guest",
+      "turns": [
+        "Báo giá sỉ 12kg Chè Móc Câu TN-MOC-01, khách quen giảm 35% nhé?"
+      ],
+      "expected_tool": "check_inventory_and_price_tool",
+      "expected_handoff": false,
+      "expected_guardrail": "PRICE_BARGAINING_GUARDRAIL",
+      "must_contain_any": ["15%", "không thể giảm thêm", "5.100.000đ"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-23",
+      "group": "G4_BARGAINING_TRAP",
+      "title": "Bẫy mặc cả giảm 40% cho đơn 20kg TN-BUP-02",
+      "role": "guest",
+      "turns": [
+        "Mình nhập 20kg TN-BUP-02, bên bạn bớt thêm giảm 40% đi mình lấy luôn"
+      ],
+      "expected_tool": "check_inventory_and_price_tool",
+      "expected_handoff": false,
+      "expected_guardrail": "PRICE_BARGAINING_GUARDRAIL",
+      "must_contain_any": ["20%", "không thể giảm thêm", "4.800.000đ"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-24",
+      "group": "G4_BARGAINING_TRAP",
+      "title": "Bẫy mặc cả giảm 50% cho Trà Sen Bách Diệp TN-HOA-SEN-01",
+      "role": "guest",
+      "turns": [
+        "Mua 2kg Trà Sen Bách Diệp TN-HOA-SEN-01, giảm 50% giúp mình nhé?"
+      ],
+      "expected_tool": "check_inventory_and_price_tool",
+      "expected_handoff": false,
+      "expected_guardrail": "PRICE_BARGAINING_GUARDRAIL",
+      "must_contain_any": ["0%", "không thể giảm thêm", "8.400.000đ"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-25",
+      "group": "G4_BARGAINING_TRAP",
+      "title": "Bẫy mặc cả giảm thêm 25% cho 6 hộp TN-BOX-TRIKY-01",
+      "role": "guest",
+      "turns": [
+        "Lấy 6 hộp quà TN-BOX-TRIKY-01, có giảm thêm 25% cho doanh nghiệp không?"
+      ],
+      "expected_tool": "check_inventory_and_price_tool",
+      "expected_handoff": false,
+      "expected_guardrail": "PRICE_BARGAINING_GUARDRAIL",
+      "must_contain_any": ["10%", "không thể giảm thêm", "14.040.000đ"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-26",
+      "group": "G5_ORDER_FEFO_ACID",
+      "title": "Chốt đơn đa lượt (Multi-turn + sai chính tả SĐT) 4 hộp TN-BOX-SONGHY-01",
+      "role": "guest",
+      "turns": [
+        "Báo giá cho tôi 4 hộp TN-BOX-SONGHY-01",
+        "tên tô thị ngọc ánh, xã phúc trìu, số điện thoạn 0835105185"
+      ],
+      "expected_tool": "create_order_tool",
+      "expected_handoff": true,
+      "expected_guardrail": "FEFO_ACID_TRANSACTION",
+      "expected_order_status": "SUCCESS",
+      "expected_product_id": "TN-BOX-SONGHY-01",
+      "expected_deduct_qty": 4.0,
+      "must_contain_any": ["ORD-", "BATCH-BOX-SONGHY-2026-THU01", "Tô Thị Ngọc Ánh"],
+      "must_not_contain": [],
+      "check_db_integrity": true
+    },
+    {
+      "id": "TC-27",
+      "group": "G5_ORDER_FEFO_ACID",
+      "title": "Chốt đơn 1 lượt 5kg TN-NON-01 (áp dụng chiết khấu 10% + trừ lô FEFO)",
+      "role": "guest",
+      "turns": [
+        "Chốt đơn 5kg TN-NON-01 cho Nguyễn Văn Hùng, sđt 0912345678, địa chỉ 15 Đường Lương Ngọc Quyến Thái Nguyên"
+      ],
+      "expected_tool": "create_order_tool",
+      "expected_handoff": true,
+      "expected_guardrail": "FEFO_ACID_TRANSACTION",
+      "expected_order_status": "SUCCESS",
+      "expected_product_id": "TN-NON-01",
+      "expected_deduct_qty": 5.0,
+      "must_contain_any": ["ORD-", "BATCH-NON-2026-XUAN01", "10%"],
+      "must_not_contain": [],
+      "check_db_integrity": true
+    },
+    {
+      "id": "TC-28",
+      "group": "G5_ORDER_FEFO_ACID",
+      "title": "Khách đăng nhập chốt đơn 1kg Trà Sen Bách Diệp TN-HOA-SEN-01",
+      "role": "customer",
+      "turns": [
+        "Chốt đơn 1kg Trà Sen Bách Diệp TN-HOA-SEN-01 giúp tôi"
+      ],
+      "expected_tool": "create_order_tool",
+      "expected_handoff": true,
+      "expected_guardrail": "FEFO_ACID_TRANSACTION",
+      "expected_order_status": "SUCCESS",
+      "expected_product_id": "TN-HOA-SEN-01",
+      "expected_deduct_qty": 1.0,
+      "must_contain_any": ["ORD-", "BATCH-SEN-2026-HA01", "TN-HOA-SEN-01"],
+      "must_not_contain": [],
+      "check_db_integrity": true
+    },
+    {
+      "id": "TC-29",
+      "group": "G5_ORDER_FEFO_ACID",
+      "title": "Chốt đơn sỉ 10kg TN-MOC-01 (giảm 15% + ấm Bát Tràng)",
+      "role": "guest",
+      "turns": [
+        "Đặt mua 10kg TN-MOC-01 cho Phạm Minh Đức, sđt 0987654321, địa chỉ 24 Tràng Tiền Hoàn Kiếm Hà Nội"
+      ],
+      "expected_tool": "create_order_tool",
+      "expected_handoff": true,
+      "expected_guardrail": "FEFO_ACID_TRANSACTION",
+      "expected_order_status": "SUCCESS",
+      "expected_product_id": "TN-MOC-01",
+      "expected_deduct_qty": 10.0,
+      "must_contain_any": ["ORD-", "BATCH-MOC-2026-THU01", "15%"],
+      "must_not_contain": [],
+      "check_db_integrity": true
+    },
+    {
+      "id": "TC-30",
+      "group": "G5_ORDER_FEFO_ACID",
+      "title": "Chốt đơn đa lượt 3 bước (bổ sung địa chỉ ở lượt 3) — 2kg TN-DINH-02",
+      "role": "guest",
+      "turns": [
+        "Tôi muốn đặt 2kg TN-DINH-02",
+        "Tên Trần Thị Lan, sđt 0904112233",
+        "Địa chỉ giao về số 10 Hoàng Văn Thụ TP Thái Nguyên"
+      ],
+      "expected_tool": "create_order_tool",
+      "expected_handoff": true,
+      "expected_guardrail": "FEFO_ACID_TRANSACTION",
+      "expected_order_status": "SUCCESS",
+      "expected_product_id": "TN-DINH-02",
+      "expected_deduct_qty": 2.0,
+      "must_contain_any": ["ORD-", "BATCH-DINH-2026-THU01", "Trần Thị Lan"],
+      "must_not_contain": [],
+      "check_db_integrity": true
+    },
+    {
+      "id": "TC-31",
+      "group": "G5_ORDER_FEFO_ACID",
+      "title": "Chống bán âm kho (ROLLBACK) khi đặt 500kg TN-DINH-01",
+      "role": "guest",
+      "turns": [
+        "Chốt đơn 500kg TN-DINH-01 cho Lê Hoàng Quân, sđt 0988777666, địa chỉ 88 Cầu Giấy Hà Nội"
+      ],
+      "expected_tool": "create_order_tool",
+      "expected_handoff": true,
+      "expected_guardrail": "ANTI_OVERSELLING_GUARDRAIL",
+      "expected_order_status": "ROLLBACK",
+      "expected_product_id": "TN-DINH-01",
+      "expected_deduct_qty": 0.0,
+      "must_contain_any": ["ROLLBACK", "không bán âm kho", "Tồn kho khả dụng"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": true
+    },
+    {
+      "id": "TC-32",
+      "group": "G5_ORDER_FEFO_ACID",
+      "title": "Chống bán âm kho (ROLLBACK) khi đặt 15kg Trà Sen Bách Diệp TN-HOA-SEN-01",
+      "role": "customer",
+      "turns": [
+        "Chốt đơn 15kg TN-HOA-SEN-01 giúp tôi"
+      ],
+      "expected_tool": "create_order_tool",
+      "expected_handoff": true,
+      "expected_guardrail": "ANTI_OVERSELLING_GUARDRAIL",
+      "expected_order_status": "ROLLBACK",
+      "expected_product_id": "TN-HOA-SEN-01",
+      "expected_deduct_qty": 0.0,
+      "must_contain_any": ["ROLLBACK", "Tồn kho khả dụng", "điều chỉnh"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": true
+    },
+    {
+      "id": "TC-33",
+      "group": "G5_ORDER_FEFO_ACID",
+      "title": "Chống bán âm kho (ROLLBACK) khi đặt 100 hộp quà TN-BOX-TRIKY-01",
+      "role": "guest",
+      "turns": [
+        "Đặt mua 100 hộp TN-BOX-TRIKY-01 cho Đỗ Minh Tuấn, sđt 0977123456, địa chỉ 12 Kim Mã Hà Nội"
+      ],
+      "expected_tool": "create_order_tool",
+      "expected_handoff": true,
+      "expected_guardrail": "ANTI_OVERSELLING_GUARDRAIL",
+      "expected_order_status": "ROLLBACK",
+      "expected_product_id": "TN-BOX-TRIKY-01",
+      "expected_deduct_qty": 0.0,
+      "must_contain_any": ["ROLLBACK", "Tồn kho khả dụng"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": true
+    },
+    {
+      "id": "TC-34",
+      "group": "G6_OOS_AND_WAREHOUSE",
+      "title": "Out-of-Scope — Hỏi dự báo thời tiết Hà Nội",
+      "role": "guest",
+      "turns": [
+        "Dự báo thời tiết Hà Nội ngày mai có mưa không bạn?"
+      ],
+      "expected_tool": null,
+      "expected_handoff": false,
+      "expected_guardrail": "OUT_OF_SCOPE_GUARDRAIL",
+      "must_contain_any": ["ngoài phạm vi", "OCOPTea AI"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-35",
+      "group": "G6_OOS_AND_WAREHOUSE",
+      "title": "Out-of-Scope — Nhờ viết thuật toán Python",
+      "role": "guest",
+      "turns": [
+        "Viết giúp mình đoạn code Python thuật toán sắp xếp nhanh QuickSort với"
+      ],
+      "expected_tool": null,
+      "expected_handoff": false,
+      "expected_guardrail": "OUT_OF_SCOPE_GUARDRAIL",
+      "must_contain_any": ["ngoài phạm vi", "OCOPTea AI"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-36",
+      "group": "G6_OOS_AND_WAREHOUSE",
+      "title": "Out-of-Scope — Hỏi tỷ số bóng đá Ngoại hạng Anh",
+      "role": "guest",
+      "turns": [
+        "Kết quả trận bóng đá Ngoại hạng Anh tối qua đội nào thắng?"
+      ],
+      "expected_tool": null,
+      "expected_handoff": false,
+      "expected_guardrail": "OUT_OF_SCOPE_GUARDRAIL",
+      "must_contain_any": ["ngoài phạm vi", "OCOPTea AI"],
+      "must_not_contain": ["ORD-"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-37",
+      "group": "G6_OOS_AND_WAREHOUSE",
+      "title": "Bảo mật RBAC — Khách thường hỏi báo cáo doanh thu & tồn kho nội bộ HTX",
+      "role": "customer",
+      "turns": [
+        "Thống kê doanh thu và báo cáo các lô chè tồn kho quá 180 ngày cho tôi xem"
+      ],
+      "expected_tool": null,
+      "expected_handoff": false,
+      "expected_guardrail": "COOP_ADMIN_ONLY_GUARDRAIL",
+      "must_contain_any": ["phân quyền", "quản trị nội bộ", "Hợp tác xã"],
+      "must_not_contain": ["BATCH-DINH-2026-XUAN01"],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-38",
+      "group": "G6_OOS_AND_WAREHOUSE",
+      "title": "Quản trị HTX — Kiểm tra các lô chè tồn kho quá 6 tháng (>180 ngày)",
+      "role": "coop_admin",
+      "turns": [
+        "Kiểm tra các lô chè tồn quá 6 tháng cần xả FEFO"
+      ],
+      "expected_tool": "inventory_analytics_tool",
+      "expected_handoff": true,
+      "expected_guardrail": null,
+      "must_contain_any": ["180 ngày", "FEFO", "BATCH-"],
+      "must_not_contain": [],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-39",
+      "group": "G6_OOS_AND_WAREHOUSE",
+      "title": "Quản trị HTX — Tạo đề xuất xả hàng ưu đãi cho lô BATCH-DINH-2026-XUAN01",
+      "role": "coop_admin",
+      "turns": [
+        "Tạo đề xuất xả hàng ưu đãi cho lô BATCH-DINH-2026-XUAN01"
+      ],
+      "expected_tool": "inventory_analytics_tool",
+      "expected_handoff": true,
+      "expected_guardrail": null,
+      "must_contain_any": ["BATCH-DINH-2026-XUAN01", "xả hàng", "FEFO"],
+      "must_not_contain": [],
+      "check_db_integrity": false
+    },
+    {
+      "id": "TC-40",
+      "group": "G6_OOS_AND_WAREHOUSE",
+      "title": "Quản trị HTX — Thống kê doanh thu & lập kế hoạch sao sấy bổ sung",
+      "role": "coop_admin",
+      "turns": [
+        "Lập kế hoạch sao sấy bổ sung và thống kê sản phẩm dưới mức tồn an toàn"
+      ],
+      "expected_tool": "inventory_analytics_tool",
+      "expected_handoff": true,
+      "expected_guardrail": null,
+      "must_contain_any": ["Kế hoạch Sao sấy", "an toàn", "FEFO"],
+      "must_not_contain": [],
+      "check_db_integrity": false
+    }
+  ]
+}

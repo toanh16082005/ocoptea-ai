@@ -1,0 +1,18 @@
+{
+  // Cấu hình Cloudflare Pages + Pages Functions + Workers AI + Cloudflare D1 (Serverless 100%)
+  // Deploy tự động qua GitHub -> Cloudflare Pages, không cần VPS riêng.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ocoptea-ai",
+  "compatibility_date": "2026-12-08",
+  "pages_build_output_dir": "./dist",
+  "ai": {
+    "binding": "AI"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ocop-tea-db",
+      "database_id": "f6aa5c01-409a-4b98-b0d1-6bf9a569bff8"
+    }
+  ]
+}

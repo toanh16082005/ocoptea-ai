@@ -15,7 +15,26 @@
 5. **Tầng 5 (Hybrid Storage):** **ChromaDB** (RAG 28 SP OCOP) + **SQLite / Cloudflare D1** (4 bảng 3NF ACID) + **Supabase Storage** (ảnh & hồ sơ OCOP).
 
 ## Cấu trúc Thư mục
-* `backend/` — Mã nguồn hệ thống đa tác tử (Core, Agents, State, Router, Prompts, khởi tạo CSDL & RAG).
+* `backend/` — Mã nguồn hệ thống đa tác tử (`app/core/`, `app/tools/` 4 công cụ + RAG Engine, `app/agents/` LangGraph StateGraph + Gemini/Local Demo Engine, `app/main.py` FastAPI SSE Gateway, `test_demo_flow.py`).
+* `frontend/` — Giao diện Web Client 2 không gian (Khung Chat Multi-Agent Trace + Dashboard Quản trị Kho FEFO).
 * `data/` — Dữ liệu gốc 28 sản phẩm Chè Thái Nguyên OCOP (`JSON`), CSDL `tea_warehouse.db` và 28 tài liệu tri thức `knowledge_docs/`.
 * `doc/` — Đề cương tốt nghiệp, báo cáo chuẩn đầu ra (PI 1.1, PI 1.2, PI 1.3, PI 2.1) và sơ đồ kiến trúc hệ thống.
 * `script/` — Script tự động sinh đề cương, sơ đồ kỹ thuật và xuất báo cáo Word chuẩn ICTU.
+
+## Hướng dẫn Chạy Demo Local
+```bash
+# 1. Cài đặt thư viện
+pip install -r requirements.txt
+
+# 2. (Tùy chọn) Tạo file .env từ .env.example và điền GEMINI_API_KEY để dùng Gemini Flash thật
+# Nếu bỏ trống, hệ thống tự chạy bằng Local Demo Engine (vẫn dùng 100% LangGraph + RAG + SQLite ACID thật)
+
+# 3. Khởi chạy server demo
+python run_demo.py
+```
+Truy cập trình duyệt tại **http://127.0.0.1:8000** (Giao diện Web & Dashboard) hoặc **http://127.0.0.1:8000/docs** (Swagger API).
+
+Để chạy bộ kiểm thử tự động 8 kịch bản nghiệp vụ:
+```bash
+python backend/test_demo_flow.py
+```

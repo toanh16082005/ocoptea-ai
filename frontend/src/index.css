@@ -1,18 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Playfair Display", "Lora", Georgia, serif;
-  --font-sans: "Be Vietnam Pro", "Inter", system-ui, -apple-system, sans-serif;
-  --color-heritage-cream: #FAF8F5;
-  --color-tea-deep: #143625;
-  --color-tea-ink: #1A1A1A;
-  --color-amber-gold: #C8963E;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --color-heritage-paper: #F6F7F2;
+  --color-tea-deep: #1B4332;
+  --color-tea-emerald: #2D6A4F;
+  --color-tea-ink: #18261E;
+  --color-tea-moss: #526358;
+  --color-tea-border: #E2E8DF;
+  --color-amber-soft: #92400E;
+  --color-amber-paper: #FEF9EC;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
+    color: #18261E;
+    background-color: #F6F7F2;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #18261E;
+    background-color: #F6F7F2;
+    line-height: 1.65;
   }
 }
 
@@ -25,9 +38,9 @@
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: #d6d1c7;
+  background: #cdd6c9;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #b5ae9f;
+  background: #a5b4a0;
 }

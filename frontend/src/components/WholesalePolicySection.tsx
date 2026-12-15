@@ -73,19 +73,19 @@ export const WholesalePolicySection: React.FC<WholesalePolicySectionProps> = ({
   }, [selectedProduct, qty]);
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-[1440px] px-4 py-12 lg:px-8">
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C8963E]">
-            PRICE BARGAINING GUARDRAIL • KHÓA KHUNG GIÁ NIÊM YẾT
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#4B5563]">
+            Chính sách niêm yết minh bạch • Ưu đãi quà biếu &amp; đại lý
           </p>
-          <h2 className="mt-1 font-serif text-3xl font-bold text-[#1A1A1A] sm:text-[34px]">
+          <h2 className="mt-1 font-sans text-2xl font-bold text-[#1F2937] sm:text-3xl">
             Chính sách Chiết khấu Giá sỉ Bậc thang
           </h2>
         </div>
-        <div className="inline-flex items-center gap-2 rounded-full border border-[#D4E6DC] bg-[#ECFDF3] px-3.5 py-1.5 text-xs font-semibold text-[#143625]">
-          <ShieldCheck className="h-4 w-4 text-[#143625]" />
-          Áp dụng minh bạch tự động bởi Sales Agent
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#D4E6DC] bg-[#F2F8F4] px-3.5 py-1.5 text-xs font-medium text-[#1B4332]">
+          <ShieldCheck className="h-4 w-4 text-[#1B4332]" />
+          Áp dụng tự động khi đặt trà cùng Nghệ nhân AI
         </div>
       </div>
 
@@ -96,51 +96,51 @@ export const WholesalePolicySection: React.FC<WholesalePolicySectionProps> = ({
             key={t.range}
             className={`flex flex-col rounded-2xl border p-6 transition-all ${
               t.highlight
-                ? 'border-[#C8963E] bg-[#143625] text-white shadow-lg'
-                : 'border-[#E7E2D8] bg-white text-[#1A1A1A]'
+                ? 'border-[#1B4332] bg-[#1B4332] text-white shadow-md'
+                : 'border-[#E5ECE6] bg-white text-[#1F2937]'
             }`}
           >
             <span
-              className={`w-fit rounded-full px-2.5 py-1 text-[10px] font-bold tracking-wider ${
+              className={`w-fit rounded-full px-2.5 py-1 text-[10.5px] font-semibold tracking-wider ${
                 t.highlight
-                  ? 'bg-[#C8963E] text-[#1A1A1A]'
-                  : 'bg-[#FAF2E3] text-[#9A6B27]'
+                  ? 'bg-white/15 text-white'
+                  : 'bg-[#F2F8F4] text-[#1B4332]'
               }`}
             >
               {t.badge}
             </span>
-            <div className="mt-4 font-serif text-3xl font-bold">{t.discount}</div>
+            <div className="mt-4 font-sans text-3xl font-bold">{t.discount}</div>
             <div
-              className={`mt-1 text-sm font-semibold ${
-                t.highlight ? 'text-[#F5D693]' : 'text-[#143625]'
+              className={`mt-1 text-sm font-medium ${
+                t.highlight ? 'text-emerald-100' : 'text-[#1B4332]'
               }`}
             >
               {t.range}
             </div>
             <div
-              className={`mt-4 flex flex-1 items-start gap-2 border-t pt-4 text-xs leading-relaxed ${
+              className={`mt-4 flex flex-1 items-start gap-2 border-t pt-4 text-[13px] leading-relaxed ${
                 t.highlight
-                  ? 'border-white/15 text-[#E5E3DC]'
-                  : 'border-[#F0ECE4] text-[#5A554B]'
+                  ? 'border-white/15 text-emerald-50'
+                  : 'border-[#EDF1ED] text-[#4B5563]'
               }`}
             >
-              <Gift className="mt-0.5 h-4 w-4 shrink-0 text-[#C8963E]" />
+              <Gift className={`mt-0.5 h-4 w-4 shrink-0 ${t.highlight ? 'text-emerald-200' : 'text-[#1B4332]'}`} />
               <span>{t.gift}</span>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Công cụ Tính giá sỉ & Kiểm kho trực quan */}
+      {/* Công cụ Tính nhanh Chiết khấu Giá sỉ & Quà biếu */}
       <div className="mt-10 grid grid-cols-1 gap-6 rounded-2xl border border-[#E7E2D8] bg-white p-6 shadow-xs lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <div className="flex items-center gap-2 text-sm font-bold text-[#143625]">
-            <Calculator className="h-4 w-4 text-[#C8963E]" />
-            Bộ tính nhanh Giá sỉ &amp; Tồn kho Thực tế
+          <div className="flex items-center gap-2 text-sm font-bold text-[#1B4332]">
+            <Calculator className="h-4 w-4 text-[#D97706]" />
+            Bộ tính nhanh Chiết khấu Giá sỉ &amp; Quà biếu
           </div>
           <p className="mt-1 text-xs text-[#6B665C]">
-            Chọn dòng trà OCOP và khối lượng để xem ngay mức chiết khấu bậc thang, tồn kho khả dụng
-            và nhờ AI kiểm tra lô FEFO.
+            Chọn dòng trà OCOP và khối lượng đặt để xem ngay mức chiết khấu bậc thang, quà tặng đi
+            kèm và kết nối Trợ lý Trà AI xác nhận báo giá.
           </p>
 
           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -196,41 +196,48 @@ export const WholesalePolicySection: React.FC<WholesalePolicySectionProps> = ({
           </div>
 
           {selectedProduct && (
-            <div className="mt-4 rounded-xl bg-[#FAF8F5] p-3.5 text-xs text-[#4A4740]">
-              Tình trạng kho hiện tại:{' '}
-              <strong
-                className={
-                  selectedProduct.available_qty_kg >= qty ? 'text-[#143625]' : 'text-red-700'
-                }
-              >
-                Còn {selectedProduct.available_qty_kg} {selectedProduct.unit}
-              </strong>{' '}
-              (Lô FEFO: <code>{selectedProduct.primary_batch?.batch_id}</code>, HSD:{' '}
-              <code>{selectedProduct.primary_batch?.expiry_date}</code>)
+            <div className="mt-4 flex items-center justify-between gap-2 rounded-xl bg-[#FAF8F5] px-4 py-3 text-xs text-[#4A4740]">
+              <span>Trạng thái cung ứng:</span>
+              {selectedProduct.available_qty_kg >= qty ? (
+                <strong className="inline-flex items-center gap-1.5 text-[#1B4332]">
+                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  Còn hàng sẵn sàng giao (Đáp ứng đủ {qty} {selectedProduct.unit})
+                </strong>
+              ) : selectedProduct.available_qty_kg > 0 ? (
+                <strong className="inline-flex items-center gap-1.5 text-amber-700">
+                  <span className="h-2 w-2 rounded-full bg-amber-500" />
+                  Sẵn sàng giao nhanh {selectedProduct.available_qty_kg} {selectedProduct.unit} — liên hệ AI để đặt thêm mẻ mới sao
+                </strong>
+              ) : (
+                <strong className="inline-flex items-center gap-1.5 text-red-700">
+                  <span className="h-2 w-2 rounded-full bg-red-500" />
+                  Tạm hết hàng — Trợ lý AI sẽ gợi ý dòng trà OCOP tương đương
+                </strong>
+              )}
             </div>
           )}
         </div>
 
-        <div className="flex flex-col justify-between rounded-xl border border-[#E7E2D8] bg-[#FAF8F5] p-5 lg:col-span-5">
+        <div className="flex flex-col justify-between rounded-xl border border-[#E5ECE6] bg-[#F7FAF7] p-5 lg:col-span-5">
           <div>
-            <div className="text-xs font-bold uppercase tracking-wider text-[#C8963E]">
+            <div className="text-xs font-semibold uppercase tracking-wider text-[#4B5563]">
               Dự toán báo giá sỉ
             </div>
             <div className="mt-3 space-y-2 text-sm">
-              <div className="flex justify-between text-[#5A554B]">
+              <div className="flex justify-between text-[#4B5563]">
                 <span>Tạm tính ({qty} × {formatVnd(calc.price)})</span>
                 <span>{formatVnd(calc.gross)}</span>
               </div>
-              <div className="flex justify-between font-semibold text-[#143625]">
+              <div className="flex justify-between font-medium text-[#1B4332]">
                 <span>Chiết khấu ({Math.round(calc.rate * 100)}%)</span>
                 <span>-{formatVnd(calc.disc)}</span>
               </div>
-              <div className="flex justify-between border-t border-[#E2DCD1] pt-2.5 text-lg font-bold text-[#1A1A1A]">
+              <div className="flex justify-between border-t border-[#DCE4DD] pt-2.5 text-lg font-semibold text-[#1F2937]">
                 <span>Thành tiền</span>
-                <span className="text-[#143625]">{formatVnd(calc.net)}</span>
+                <span className="text-[#1B4332]">{formatVnd(calc.net)}</span>
               </div>
             </div>
-            <p className="mt-3 text-xs text-[#6B665C]">🎁 {calc.gift}</p>
+            <p className="mt-3 text-xs text-[#4B5563]">🎁 {calc.gift}</p>
           </div>
 
           <div className="mt-5 flex flex-wrap gap-2">
@@ -238,13 +245,13 @@ export const WholesalePolicySection: React.FC<WholesalePolicySectionProps> = ({
               onClick={() =>
                 selectedProduct &&
                 onAskAgent(
-                  `Báo giá sỉ ${qty} ${selectedProduct.unit} ${selectedProduct.name} (${selectedProduct.id}) và kiểm tra tồn kho`
+                  `Báo giá sỉ ${qty} ${selectedProduct.unit} ${selectedProduct.name} (${selectedProduct.id}) và tư vấn quà biếu kèm theo`
                 )
               }
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#1A1A1A] px-4 py-2.5 text-xs font-bold text-white hover:bg-[#143625]"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#1B4332] px-4 py-2.5 text-xs font-medium text-white hover:bg-[#143625]"
             >
-              <Sparkles className="h-3.5 w-3.5 text-[#C8963E]" />
-              Hỏi AI xác nhận báo giá
+              <Sparkles className="h-3.5 w-3.5" />
+              Hỏi Nghệ nhân Trà xác nhận báo giá
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>

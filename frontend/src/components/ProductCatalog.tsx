@@ -105,13 +105,13 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
   };
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-[1440px] px-4 py-10 lg:px-8">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C8963E]">
-            {compact ? 'TUYỂN CHỌN NGHỆ NHÂN' : 'DANH MỤC ĐẶC SẢN THÁI NGUYÊN'}
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#4B5563]">
+            {compact ? 'Tuyển chọn Nghệ nhân' : 'Danh mục đặc sản Thái Nguyên'}
           </p>
-          <h2 className="mt-1 font-serif text-3xl font-bold text-[#1A1A1A]">
+          <h2 className="mt-1 font-sans text-2xl font-bold text-[#1F2937] sm:text-3xl">
             {compact ? 'Phẩm trà OCOP Tiêu biểu' : 'Danh mục 28 Dòng Trà OCOP 3–5 Sao'}
           </h2>
         </div>
@@ -119,19 +119,19 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
         {compact && onViewAll ? (
           <button
             onClick={onViewAll}
-            className="text-sm font-semibold text-[#143625] hover:text-[#C8963E]"
+            className="text-sm font-medium text-[#1B4332] hover:opacity-80"
           >
             Xem tất cả 28 sản phẩm →
           </button>
         ) : (
           <div className="flex flex-wrap gap-2 text-xs">
-            <span className="rounded-full border border-[#E5D3B3] bg-[#FAF2E3] px-3 py-1 font-semibold text-[#9A6B27]">
+            <span className="rounded-full border border-[#DCE4DD] bg-[#F2F8F4] px-3 py-1 font-medium text-[#1B4332]">
               ≥5kg: Giảm 10%
             </span>
-            <span className="rounded-full border border-[#E5D3B3] bg-[#FAF2E3] px-3 py-1 font-semibold text-[#9A6B27]">
+            <span className="rounded-full border border-[#DCE4DD] bg-[#F2F8F4] px-3 py-1 font-medium text-[#1B4332]">
               ≥10kg: Giảm 15% + Ấm Bát Tràng
             </span>
-            <span className="rounded-full border border-[#E5D3B3] bg-[#FAF2E3] px-3 py-1 font-semibold text-[#9A6B27]">
+            <span className="rounded-full border border-[#DCE4DD] bg-[#F2F8F4] px-3 py-1 font-medium text-[#1B4332]">
               ≥20kg: Giảm 20% Đại lý
             </span>
           </div>
@@ -229,20 +229,20 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
 
                 <h3
                   onClick={() => openDetail(p)}
-                  className="cursor-pointer font-serif text-lg font-bold leading-snug text-[#1A1A1A] group-hover:text-[#143625]"
+                  className="cursor-pointer font-sans text-[16.5px] font-semibold leading-snug text-[#1B4332] hover:underline"
                 >
                   {p.name}
                 </h3>
 
-                <p className="mt-2 line-clamp-2 flex-1 text-xs leading-relaxed text-[#5A554B]">
+                <p className="mt-2 line-clamp-2 flex-1 text-[13px] leading-relaxed text-[#4B5563]">
                   {p.sensory || p.picking_standard}
                 </p>
 
-                <div className="mt-4 flex items-baseline justify-between border-t border-[#F0ECE4] pt-3">
-                  <span className="text-lg font-bold text-[#143625]">
+                <div className="mt-4 flex items-baseline justify-between border-t border-[#EDF1ED] pt-3">
+                  <span className="text-[17px] font-semibold text-[#1B4332]">
                     {formatVnd(p.price_per_kg)}
                   </span>
-                  <span className="text-xs text-[#7A7469]">/ {p.unit}</span>
+                  <span className="text-xs text-[#4B5563]">/ {p.unit}</span>
                 </div>
 
                 <div className="mt-3.5 grid grid-cols-2 gap-2">
@@ -351,20 +351,22 @@ export const ProductCatalog: React.FC<ProductCatalogProps> = ({
               </div>
 
               <div className="rounded-xl border border-[#E7E2D8] bg-[#FAF8F5] p-3.5 text-xs">
-                <div className="flex items-center gap-1.5 font-bold text-[#143625]">
-                  <PackageCheck className="h-4 w-4 text-[#C8963E]" />
-                  Thông tin lô sao sấy FEFO
+                <div className="flex items-center gap-1.5 font-bold text-[#1B4332]">
+                  <PackageCheck className="h-4 w-4 text-[#D97706]" />
+                  Chất lượng mẻ trà &amp; Tình trạng giao hàng
                 </div>
                 <p className="mt-1.5 text-[#3F3C36]">
-                  Mã lô: <code>{detailProduct.primary_batch?.batch_id || 'N/A'}</code> (
-                  {detailProduct.primary_batch?.harvest_season})
+                  Mùa vụ thu hái:{' '}
+                  <strong>{detailProduct.primary_batch?.harvest_season || 'Vụ mới nhất'}</strong>{' '}
+                  — đóng gói hút chân không giữ trọn hương cốm non.
                 </p>
                 <p className="mt-1 text-[#3F3C36]">
-                  Tồn khả dụng:{' '}
-                  <strong>
-                    {detailProduct.available_qty_kg} {detailProduct.unit}
-                  </strong>{' '}
-                  • HSD: <code>{detailProduct.primary_batch?.expiry_date}</code>
+                  Trạng thái:{' '}
+                  <strong className={detailProduct.available_qty_kg > 0 ? 'text-[#1B4332]' : 'text-red-700'}>
+                    {detailProduct.available_qty_kg > 0
+                      ? 'Còn hàng sẵn sàng giao ngay'
+                      : 'Tạm hết hàng'}
+                  </strong>
                 </p>
               </div>
             </div>

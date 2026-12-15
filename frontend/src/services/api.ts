@@ -4,6 +4,7 @@ import type {
   DashboardPeriod,
   DashboardResponse,
   OrderRecord,
+  RelatedProductCard,
   RuntimeHealthInfo,
   TeaProduct,
   TraceEvent,
@@ -204,6 +205,81 @@ export async function resetChatSession(threadId: string, token: string): Promise
   });
 }
 
+export async function createRoastBatch(
+  token: string,
+  payload: {
+    batch_id: string;
+    product_id: string;
+    harvest_season: string;
+    roast_date: string;
+    quantity_kg: number;
+  }
+): Promise<Record<string, unknown>> {
+  const res = await fetch(apiUrl('/api/batches'), {
+    method: 'POST',
+    headers: buildAuthHeaders(token),
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.detail || 'Không thể nhập mẻ sao sấy mới.');
+  return data;
+}
+
+export async function createDirectOrder(
+  token: string,
+  payload: {
+    customer_name: string;
+    phone: string;
+    address: string;
+    items: Array<{ product_id: string; quantity: number }>;
+  }
+): Promise<{ ok: boolean; status: number; data: Record<string, unknown> }> {
+  const res = await fetch(apiUrl('/api/orders'), {
+    method: 'POST',
+    headers: buildAuthHeaders(token),
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json().catch(() => ({}));
+  return { ok: res.ok, status: res.status, data };
+}
+
+export interface KnowledgeDocItem {
+  id: string;
+  name: string;
+  category: string;
+  ocop_rating: string;
+  origin: string;
+  price_per_kg: number;
+  unit: string;
+  harvest_standard?: string;
+  brew_temp?: string;
+  source_file: string;
+  excerpt: string;
+}
+
+export async function fetchKnowledgeDocs(): Promise<{
+  rag_backend?: string;
+  chroma_collection?: string;
+  chroma_docs_count?: number;
+  documents: KnowledgeDocItem[];
+}> {
+  const res = await fetch(apiUrl('/api/knowledge'));
+  if (!res.ok) throw new Error('Không thể tải kho tri thức RAG.');
+  return await res.json();
+}
+
+export async function syncKnowledgeVectorDb(
+  token: string
+): Promise<{ synced_documents: number; chroma_collection?: string; synced_at?: string }> {
+  const res = await fetch(apiUrl('/api/knowledge/sync'), {
+    method: 'POST',
+    headers: buildAuthHeaders(token),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error(data.detail || 'Không thể đồng bộ Vector DB.');
+  return data;
+}
+
 export interface StreamDonePayload {
   thread_id: string;
   current_agent: 'sales_agent' | 'warehouse_agent';
@@ -213,6 +289,9 @@ export interface StreamDonePayload {
   llm_mode: string;
   turn_count: number;
   requires_login: boolean;
+  related_products?: RelatedProductCard[];
+  suggestions?: string[];
+  latency_ms?: number;
 }
 
 export async function streamMultiAgentChat(params: {

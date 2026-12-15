@@ -12,8 +12,9 @@ import json
 import os
 import re
 import sqlite3
+import time
 from datetime import date, datetime
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 from fastapi import FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
@@ -112,6 +113,16 @@ class DirectOrderRequest(BaseModel):
 class PatchOrderRequest(BaseModel):
     is_read: Optional[bool] = None
     status: Optional[str] = None
+
+
+class CreateBatchRequest(BaseModel):
+    batch_id: str = Field(..., min_length=3)
+    product_id: str = Field(..., min_length=3)
+    harvest_season: str = Field(..., min_length=2)
+    roast_date: str = Field(..., min_length=8)
+    expiry_date: Optional[str] = None
+    quantity_kg: float = Field(..., gt=0)
+    safety_stock_kg: Optional[float] = None
 
 
 ALLOWED_IMAGE_MIMES = {"image/jpeg", "image/jpg", "image/png", "image/webp", "image/gif"}
@@ -526,7 +537,206 @@ def list_knowledge_docs(q: Optional[str] = None) -> Dict[str, Any]:
                 "excerpt": doc["body"][:500],
             }
         )
-    return {"total": len(items), "documents": items}
+    return {
+        "total": len(items),
+        "rag_backend": rag.backend_name,
+        "chroma_collection": rag.collection_name,
+        "chroma_docs_count": rag.chroma_count(),
+        "documents": items,
+    }
+
+
+@app.post("/api/knowledge/sync")
+def sync_knowledge_vector_db(
+    authorization: Optional[str] = Header(default=None),
+) -> Dict[str, Any]:
+    """Đồng bộ lại toàn bộ tài liệu OCOP vào Vector Database ChromaDB (Chỉ Chủ HTX)."""
+    _require_coop_admin(authorization)
+    rag = get_rag_engine()
+    rag._load_documents()
+    rag._init_chromadb()
+    return {
+        "status": "ok",
+        "rag_backend": rag.backend_name,
+        "chroma_collection": rag.collection_name,
+        "synced_documents": len(rag.documents),
+        "chroma_docs_count": rag.chroma_count(),
+        "synced_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+    }
+
+
+# ==================== CHAT ENRICHMENT (RELATED PRODUCT CARDS + DYNAMIC SUGGESTIONS) ====================
+_SKU_PATTERN = re.compile(r"\bTN-[A-Z0-9]+-[A-Z0-9-]+\b", re.IGNORECASE)
+
+
+def _extract_related_products_and_suggestions(
+    user_message: str,
+    final_response: str,
+    traces: List[Dict[str, Any]],
+    cart: List[Dict[str, Any]],
+    last_order_result: Optional[Dict[str, Any]],
+    current_agent: str,
+) -> Tuple[List[Dict[str, Any]], List[str]]:
+    """Trích xuất 1–2 thẻ sản phẩm trà liên quan (hiển thị ngay trong khung chat) và 3 câu hỏi gợi ý tiếp theo."""
+    guardrail_names = {
+        str(t.get("name", "")) for t in traces if t.get("type") == "guardrail"
+    }
+    is_oos = "OUT_OF_SCOPE_GUARDRAIL" in guardrail_names
+    is_temp_guard = "TEA_SOMMELIER_GUARDRAIL" in guardrail_names
+    is_bargain = "PRICE_BARGAINING_GUARDRAIL" in guardrail_names
+    is_wh_analytics = current_agent == "warehouse_agent" and any(
+        t.get("tool") == "inventory_analytics_tool" for t in traces
+    )
+
+    ordered_pids: List[str] = []
+    if not is_oos and not is_wh_analytics:
+        # 1) Ưu tiên mã SKU xuất hiện trực tiếp trong phản hồi cuối cùng
+        for m in _SKU_PATTERN.findall(final_response or ""):
+            pid = m.upper()
+            if pid not in ordered_pids:
+                ordered_pids.append(pid)
+        # 2) Khớp tên dòng trà trong văn phong tự nhiên của LLM (khi không ghi rõ mã SKU)
+        if len(ordered_pids) < 2 and final_response:
+            resp_low = final_response.lower()
+            name_rules = [
+                (("đinh tiến vua",), "TN-DINH-02"),
+                (("đinh tâm trà",), "TN-DINH-03"),
+                (("đinh ngậm sương", "đinh hữu cơ"), "TN-DINH-04"),
+                (("đinh ngọc", "chè đinh", "trà đinh"), "TN-DINH-01"),
+                (("nõn tôm thượng hạng",), "TN-NON-02"),
+                (("nõn tôm cánh hạc", "cánh hạc"), "TN-NON-03"),
+                (("nõn tôm phúc trìu",), "TN-NON-04"),
+                (("nõn tôm thượng ty",), "TN-NON-05"),
+                (("nõn tôm",), "TN-NON-01"),
+                (("móc câu phúc xuân",), "TN-MOC-02"),
+                (("móc câu cổ truyền",), "TN-MOC-03"),
+                (("móc câu",), "TN-MOC-01"),
+                (("trà sen", "sen bách diệp"), "TN-HOA-SEN-01"),
+                (("hoa nhài",), "TN-HOA-NHAI-01"),
+                (("hoa bưởi",), "TN-HOA-BUOI-01"),
+                (("hồng trà",), "TN-HONGTRA-01"),
+                (("matcha",), "TN-MATCHA-01"),
+                (("long vân",), "TN-LONGVAN-01"),
+                (("cành lai",), "TN-LAI-01"),
+                (("cổ thụ",), "TN-COTHU-01"),
+                (("trà búp", "chè búp"), "TN-BUP-01"),
+                (("song hỷ",), "TN-BOX-SONGHY-01"),
+                (("trống đồng",), "TN-BOX-TRONGDONG-01"),
+                (("tứ quý",), "TN-BOX-TUQUY-01"),
+                (("tri kỷ",), "TN-BOX-TRIKY-01"),
+                (("bát giác", "phú quý"), "TN-BOX-PHUQUY-01"),
+            ]
+            for keys, pid in name_rules:
+                if any(k in resp_low for k in keys) and pid not in ordered_pids:
+                    ordered_pids.append(pid)
+                    if len(ordered_pids) >= 2:
+                        break
+        # 3) Bổ sung từ giỏ hàng hiện tại nếu phản hồi nhắc giá/đơn hàng
+        for c in cart or []:
+            pid = str(c.get("product_id", "")).upper()
+            if pid and pid not in ordered_pids:
+                ordered_pids.append(pid)
+        # 4) Bổ sung từ tool args nếu chưa có
+        if not ordered_pids:
+            for t in traces:
+                if t.get("type") == "tool_call":
+                    args = t.get("args") or {}
+                    pid = str(args.get("product_id", "")).upper()
+                    if pid and pid not in ordered_pids:
+                        ordered_pids.append(pid)
+
+    related_products: List[Dict[str, Any]] = []
+    if ordered_pids:
+        conn = get_connection()
+        try:
+            for pid in ordered_pids[:2]:
+                row = conn.execute(
+                    """
+                    SELECT id, name, category, ocop_rating, origin, price_per_kg, unit,
+                           image_updated_at, LENGTH(image_data) AS image_bytes
+                    FROM products
+                    WHERE UPPER(id) = UPPER(?)
+                    """,
+                    (pid,),
+                ).fetchone()
+                if not row:
+                    continue
+                img_bytes = row["image_bytes"] or 0
+                img_url = (
+                    _build_product_image_url(row["id"], row["image_updated_at"])
+                    if img_bytes > 0
+                    else CATEGORY_IMAGE_MAP.get(row["category"], "/assets/images/tea-thuong-hang.jpg")
+                )
+                price_fmt = f"{int(round(float(row['price_per_kg']))):,}đ".replace(",", ".")
+                related_products.append(
+                    {
+                        "product_id": row["id"],
+                        "name": row["name"],
+                        "subtitle": f"OCOP {row['ocop_rating']} • {price_fmt}/{row['unit']}",
+                        "ocop_rating": row["ocop_rating"],
+                        "origin": row["origin"],
+                        "price_per_kg": row["price_per_kg"],
+                        "unit": row["unit"],
+                        "image_url": img_url,
+                    }
+                )
+        finally:
+            conn.close()
+
+    # Sinh 3 câu hỏi gợi ý tiếp theo động theo ngữ cảnh hội thoại
+    order_ok = isinstance(last_order_result, dict) and last_order_result.get("status") == "SUCCESS"
+    if is_wh_analytics:
+        suggestions = [
+            "Lập đề xuất xả kho ưu đãi 15% cho các lô tồn > 180 ngày",
+            "Kiểm tra các dòng trà dưới mức tồn an toàn (Safety Stock)",
+            "Thống kê doanh thu và tổng số đơn hàng thành công",
+        ]
+    elif is_oos:
+        suggestions = [
+            "Giới thiệu các dòng Chè OCOP 5 sao nổi bật nhất",
+            "Chính sách chiết khấu giá sỉ theo mốc 5kg, 10kg, 20kg?",
+            "Gợi ý hộp quà trà biếu Sếp / Đối tác sang trọng",
+        ]
+    elif is_temp_guard:
+        suggestions = [
+            "Định lượng trà và thời gian hãm chuẩn cho ấm 200ml?",
+            "Nên dùng ấm tử sa hay ấm sứ Bát Tràng để pha trà?",
+            "Cách bảo quản chè Thái Nguyên giữ trọn hương cốm?",
+        ]
+    elif order_ok:
+        suggestions = [
+            "Hướng dẫn pha trà chuẩn 80°C–85°C cho đơn hàng vừa đặt",
+            "Cách bảo quản chè sau khi mở túi hút chân không?",
+            "Xem thêm các bộ hộp quà biếu Chè OCOP 5 sao",
+        ]
+    elif is_bargain:
+        suggestions = [
+            "Báo giá sỉ 10kg Chè Nõn Tôm Đặc Biệt (giảm 15%)",
+            "Báo giá đại lý 20kg Chè Móc Câu 4 sao (giảm 20%)",
+            "Quà tặng kèm khi đặt đơn sỉ từ 5kg trở lên là gì?",
+        ]
+    elif len(related_products) >= 2:
+        p1, p2 = related_products[0], related_products[1]
+        suggestions = [
+            f"Báo giá sỉ 5kg {p1['name']} ({p1['product_id']})",
+            f"Báo giá sỉ 5kg {p2['name']} ({p2['product_id']})",
+            f"So sánh hương vị giữa {p1['name']} và {p2['name']}?",
+        ]
+    elif len(related_products) == 1:
+        p1 = related_products[0]
+        suggestions = [
+            f"Cách pha {p1['name']} chuẩn 80°C–85°C?",
+            f"Báo giá sỉ 10kg {p1['name']} ({p1['product_id']})",
+            "Đặt mua sản phẩm này giao về Hà Nội" if not cart else "Tôi muốn chốt đơn giao hàng ngay",
+        ]
+    else:
+        suggestions = [
+            "Phân biệt Chè Đinh Ngọc, Nõn Tôm và Móc Câu?",
+            "Báo giá sỉ 12kg Chè Móc Câu 4 sao",
+            "Nhiệt độ nước pha chuẩn cho chè Thái Nguyên là bao nhiêu?",
+        ]
+
+    return related_products, suggestions[:3]
 
 
 # ==================== MULTI-AGENT CHAT (GUEST = HỎI ĐÁP, LOGIN = ĐẶT ĐƠN) ====================
@@ -535,6 +745,7 @@ def chat_sync(
     req: ChatRequest,
     authorization: Optional[str] = Header(default=None),
 ) -> Dict[str, Any]:
+    t0 = time.perf_counter()
     auth_user = _optional_user(authorization)
     out = run_agent_turn(
         thread_id=req.thread_id,
@@ -544,9 +755,20 @@ def chat_sync(
         cart_items=req.cart_items,
     )
     traces = out.get("trace_events", [])
+    related_products, suggestions = _extract_related_products_and_suggestions(
+        user_message=req.message,
+        final_response=out.get("final_response", ""),
+        traces=traces,
+        cart=out.get("cart", []),
+        last_order_result=out.get("last_order_result"),
+        current_agent=out.get("current_agent", "sales_agent"),
+    )
     out["active_agent"] = out.get("current_agent", "sales_agent")
     out["reasoning_steps"] = traces
     out["tool_calls"] = [t for t in traces if t.get("type") == "tool_call"]
+    out["related_products"] = related_products
+    out["suggestions"] = suggestions
+    out["latency_ms"] = int((time.perf_counter() - t0) * 1000)
     return out
 
 
@@ -562,6 +784,7 @@ async def chat_stream(
     auth_user = _optional_user(authorization)
 
     async def event_generator():
+        t0 = time.perf_counter()
         result = await asyncio.to_thread(
             run_agent_turn,
             req.thread_id,
@@ -569,6 +792,15 @@ async def chat_stream(
             req.gemini_api_key,
             auth_user,
             req.cart_items,
+        )
+        latency_ms = int((time.perf_counter() - t0) * 1000)
+        related_products, suggestions = _extract_related_products_and_suggestions(
+            user_message=req.message,
+            final_response=result.get("final_response", ""),
+            traces=result.get("trace_events", []),
+            cart=result.get("cart", []),
+            last_order_result=result.get("last_order_result"),
+            current_agent=result.get("current_agent", "sales_agent"),
         )
 
         for ev in result.get("trace_events", []):
@@ -593,6 +825,9 @@ async def chat_stream(
                 "llm_mode": result["llm_mode"],
                 "turn_count": result["turn_count"],
                 "requires_login": result.get("requires_login", False),
+                "related_products": related_products,
+                "suggestions": suggestions,
+                "latency_ms": latency_ms,
             },
         )
 
@@ -751,6 +986,71 @@ def list_batches_fefo() -> Dict[str, Any]:
                 }
             )
         return {"total": len(out), "batches": out}
+    finally:
+        conn.close()
+
+
+@app.post("/api/batches")
+def create_roast_batch(
+    req: CreateBatchRequest,
+    authorization: Optional[str] = Header(default=None),
+) -> Dict[str, Any]:
+    """Nhập mẻ sao sấy mới vào bảng `batches` (Chỉ Chủ HTX)."""
+    _require_coop_admin(authorization)
+    roast_dt = date.fromisoformat(req.roast_date.strip())
+    exp_str = (
+        req.expiry_date.strip()
+        if req.expiry_date
+        else roast_dt.replace(year=roast_dt.year + 1).isoformat()
+    )
+    conn = get_connection()
+    try:
+        prod = conn.execute(
+            "SELECT id, name FROM products WHERE UPPER(id) = UPPER(?)", (req.product_id.strip(),)
+        ).fetchone()
+        if not prod:
+            raise HTTPException(status_code=404, detail=f"Không tìm thấy sản phẩm {req.product_id}")
+
+        safety_row = conn.execute(
+            "SELECT safety_stock_kg FROM batches WHERE product_id = ? LIMIT 1", (prod["id"],)
+        ).fetchone()
+        safety = (
+            float(req.safety_stock_kg)
+            if req.safety_stock_kg is not None
+            else (float(safety_row["safety_stock_kg"]) if safety_row else 5.0)
+        )
+        bid = req.batch_id.strip().upper()
+        conn.execute(
+            """
+            INSERT INTO batches (
+                batch_id, product_id, harvest_season, roast_date, expiry_date,
+                initial_qty_kg, remaining_qty_kg, safety_stock_kg
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                bid,
+                prod["id"],
+                req.harvest_season.strip(),
+                roast_dt.isoformat(),
+                exp_str,
+                float(req.quantity_kg),
+                float(req.quantity_kg),
+                safety,
+            ),
+        )
+        conn.commit()
+        return {
+            "status": "ok",
+            "batch_id": bid,
+            "product_id": prod["id"],
+            "product_name": prod["name"],
+            "harvest_season": req.harvest_season.strip(),
+            "roast_date": roast_dt.isoformat(),
+            "expiry_date": exp_str,
+            "quantity_kg": float(req.quantity_kg),
+        }
+    except sqlite3.IntegrityError:
+        raise HTTPException(status_code=409, detail=f"Mã lô {req.batch_id} đã tồn tại trong kho.")
     finally:
         conn.close()
 

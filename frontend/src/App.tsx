@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { RefreshCw } from 'lucide-react';
-import type { ActiveTab, AuthUser, CartItem, OrderRecord, TeaProduct } from './types';
+import { RefreshCw, Sparkles } from 'lucide-react';
+import type { ActiveTab, AuthUser, CartItem, ChatMessage, OrderRecord, TeaProduct } from './types';
 import {
   fetchAuthMe,
   fetchMyOrders,
@@ -13,9 +13,13 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ProductCatalog } from './components/ProductCatalog';
 import { WholesalePolicySection } from './components/WholesalePolicySection';
-import { WarehouseDashboard } from './components/WarehouseDashboard';
-import { MultiAgentChatWidget } from './components/MultiAgentChatWidget';
+import { AdminDashboard } from './components/AdminDashboard';
+import {
+  INITIAL_ASSISTANT_SUGGESTIONS,
+  TeaAssistantPage,
+} from './components/TeaAssistantPage';
 import { CustomerAuthModal } from './components/AuthModals';
+import { ProductDetailModal } from './components/ProductDetailModal';
 
 function getOrCreateThreadId(): string {
   const existing = sessionStorage.getItem('ocoptea_thread_id');
@@ -25,9 +29,29 @@ function getOrCreateThreadId(): string {
   return fresh;
 }
 
+function tabFromHash(hash: string): ActiveTab | null {
+  const clean = hash.replace(/^#/, '').replace(/\/+$/, '') || '/';
+  if (clean === '/tu-van-ai' || clean === '/assistant') return 'assistant';
+  if (clean === '/danh-muc' || clean === '/catalog') return 'catalog';
+  if (clean === '/gia-si' || clean === '/wholesale') return 'wholesale';
+  if (clean === '/don-hang' || clean === '/my-orders') return 'my-orders';
+  if (clean === '/' || clean === '') return 'home';
+  return null;
+}
+
+function hashForTab(tab: ActiveTab): string {
+  if (tab === 'assistant') return '#/tu-van-ai';
+  if (tab === 'catalog') return '#/danh-muc';
+  if (tab === 'wholesale') return '#/gia-si';
+  if (tab === 'my-orders') return '#/don-hang';
+  return '#/';
+}
+
 export default function App() {
   const [threadId] = useState<string>(() => getOrCreateThreadId());
-  const [activeTab, setActiveTab] = useState<ActiveTab>('home');
+  const [activeTab, setActiveTab] = useState<ActiveTab>(
+    () => tabFromHash(window.location.hash) || 'home'
+  );
   const [showCoopDashboard, setShowCoopDashboard] = useState(false);
 
   const [products, setProducts] = useState<TeaProduct[]>([]);
@@ -40,8 +64,25 @@ export default function App() {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [myOrders, setMyOrders] = useState<OrderRecord[]>([]);
 
-  const [chatOpen, setChatOpen] = useState(false);
+  // State hội thoại được giữ xuyên suốt khi chuyển tab qua lại giữa #/tu-van-ai và Danh mục
+  const [assistantMessages, setAssistantMessages] = useState<ChatMessage[]>([
+    {
+      id: 'welcome',
+      role: 'assistant',
+      agent: 'sales_agent',
+      content:
+        'Xin kính chào Quý khách! Tôi là **Nghệ nhân Trà OCOP Thái Nguyên**.\n\nTôi sẵn sàng đồng hành giúp bạn chọn đúng dòng trà trong 28 đặc sản OCOP 3–5 sao Tân Cương, hướng dẫn bí quyết pha chuẩn `80°C–85°C` giữ trọn hương cốm non, báo giá sỉ ưu đãi bậc thang (`5kg -10%`, `10kg -15%`, `20kg -20%`) và hỗ trợ đặt trà giao tận nơi.',
+      timestamp: 'Sẵn sàng',
+      suggestions: INITIAL_ASSISTANT_SUGGESTIONS,
+    },
+  ]);
+  const [assistantAgent, setAssistantAgent] = useState<'sales_agent' | 'warehouse_agent'>(
+    'sales_agent'
+  );
+  const [lastOrderResult, setLastOrderResult] = useState<Record<string, unknown> | null>(null);
+
   const [pendingPrompt, setPendingPrompt] = useState<string | null>(null);
+  const [detailProduct, setDetailProduct] = useState<TeaProduct | null>(null);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<'customer' | 'coop_admin'>('customer');
   const [authReason, setAuthReason] = useState('');
@@ -71,10 +112,11 @@ export default function App() {
     });
   }, []);
 
-  // Hỗ trợ Hash Route `#/admin` chuẩn Dual-Runtime giống Smart Museum
+  // Đồng bộ Hash Routing (#/, #/danh-muc, #/gia-si, #/tu-van-ai, #/assistant, #/admin)
   useEffect(() => {
     const syncHash = () => {
-      if (window.location.hash === '#/admin') {
+      const h = window.location.hash;
+      if (h === '#/admin') {
         if (user?.role === 'coop_admin') {
           setShowCoopDashboard(true);
         } else {
@@ -82,12 +124,22 @@ export default function App() {
           setAuthReason('Vui lòng đăng nhập tài khoản Quản trị HTX để mở Dashboard Kho FEFO (#/admin).');
           setAuthModalOpen(true);
         }
+        return;
+      }
+      setShowCoopDashboard(false);
+      const parsed = tabFromHash(h);
+      if (parsed) {
+        if (parsed === 'my-orders' && !token) {
+          setActiveTab('home');
+        } else {
+          setActiveTab(parsed);
+        }
       }
     };
     syncHash();
     window.addEventListener('hashchange', syncHash);
     return () => window.removeEventListener('hashchange', syncHash);
-  }, [user]);
+  }, [user, token]);
 
   useEffect(() => {
     if (!token) {
@@ -117,7 +169,6 @@ export default function App() {
     setUser(newUser);
     localStorage.setItem('ocoptea_token', newToken);
     if (newUser.role === 'coop_admin') {
-      // Tự động điều hướng ngay vào Dashboard Quản trị Kho FEFO (#/admin)
       setShowCoopDashboard(true);
       if (window.location.hash !== '#/admin') window.location.hash = '#/admin';
       window.scrollTo({ top: 0 });
@@ -135,12 +186,35 @@ export default function App() {
     setMyOrders([]);
     setShowCoopDashboard(false);
     localStorage.removeItem('ocoptea_token');
-    if (activeTab === 'my-orders') setActiveTab('home');
+    if (activeTab === 'my-orders') {
+      setActiveTab('home');
+      window.location.hash = '#/';
+    }
   };
 
+  const handleSelectTab = (tab: ActiveTab) => {
+    setActiveTab(tab);
+    const nextHash = hashForTab(tab);
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash;
+    }
+    if (tab === 'my-orders' && token) loadCustomerOrders(token);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // Khi bấm "Hỏi AI" ở Danh mục / Báo giá -> chuyển thẳng sang trang con #/tu-van-ai kèm ngữ cảnh
   const handleAskAgent = (prompt: string) => {
     setPendingPrompt(prompt);
-    setChatOpen(true);
+    handleSelectTab('assistant');
+  };
+
+  const handleInspectProduct = (productId: string) => {
+    const found = products.find((p) => p.id.toUpperCase() === productId.toUpperCase());
+    if (found) {
+      setDetailProduct(found);
+    } else {
+      handleSelectTab('catalog');
+    }
   };
 
   const handleRequireLogin = (reason: string) => {
@@ -149,16 +223,10 @@ export default function App() {
     setAuthModalOpen(true);
   };
 
-  const handleSelectTab = (tab: ActiveTab) => {
-    setActiveTab(tab);
-    if (tab === 'my-orders' && token) loadCustomerOrders(token);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  // CHỈ HIỂN THỊ DASHBOARD QUẢN TRỊ KHO FEFO KHI ĐÃ ĐĂNG NHẬP QUYỀN QUẢN TRỊ HTX
+  // CHỈ HIỂN THỊ TRUNG TÂM ĐIỀU HÀNH HTX (#/admin) KHI ĐÃ ĐĂNG NHẬP QUYỀN QUẢN TRỊ HTX
   if (showCoopDashboard && user?.role === 'coop_admin') {
     return (
-      <WarehouseDashboard
+      <AdminDashboard
         user={user}
         token={token}
         onBackToCustomerPortal={() => {
@@ -173,7 +241,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF8F5] text-[#1A1A1A]">
+    <div className="min-h-screen bg-[#F6F7F2] font-sans text-[#18261E]">
       <Navbar
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
@@ -181,13 +249,9 @@ export default function App() {
         onSelectOcop={setSelectedOcop}
         user={user}
         cartCount={cart.length}
-        onOpenOrderAction={() => setChatOpen(true)}
+        onOpenOrderAction={() => handleSelectTab('assistant')}
         onOpenCustomerAuth={() => handleRequireLogin('')}
         onLogout={handleLogout}
-        onOpenCoopDashboard={() => {
-          setShowCoopDashboard(true);
-          window.location.hash = '#/admin';
-        }}
       />
 
       <main>
@@ -232,20 +296,45 @@ export default function App() {
           <WholesalePolicySection products={products} onAskAgent={handleAskAgent} />
         )}
 
+        {activeTab === 'assistant' && (
+          <TeaAssistantPage
+            threadId={threadId}
+            token={token}
+            user={user}
+            cart={cart}
+            products={products}
+            messages={assistantMessages}
+            activeAgent={assistantAgent}
+            lastOrderResult={lastOrderResult}
+            pendingPrompt={pendingPrompt}
+            onConsumePendingPrompt={() => setPendingPrompt(null)}
+            onMessagesChange={setAssistantMessages}
+            onActiveAgentChange={setAssistantAgent}
+            onLastOrderResultChange={setLastOrderResult}
+            onInspectProduct={handleInspectProduct}
+            onCartUpdate={setCart}
+            onOrderCompleted={() => {
+              loadProducts();
+              if (token) loadCustomerOrders(token);
+            }}
+            onRequireLogin={handleRequireLogin}
+          />
+        )}
+
         {activeTab === 'my-orders' && user && (
           <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
             <div className="mb-6 flex items-end justify-between">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#C8963E]">
-                  TÀI KHOẢN KHÁCH HÀNG • {user.full_name}
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#4B5563]">
+                  Tài khoản khách hàng • {user.full_name}
                 </p>
-                <h2 className="mt-1 font-serif text-3xl font-bold text-[#1A1A1A]">
-                  Lịch sử Đơn hàng của tôi (FEFO ACID)
+                <h2 className="mt-1 font-sans text-2xl font-bold text-[#1F2937] sm:text-3xl">
+                  Lịch sử Đơn hàng của tôi
                 </h2>
               </div>
               <button
                 onClick={() => loadCustomerOrders(token)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2DCD1] bg-white px-3.5 py-2 text-xs font-semibold text-[#143625]"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#E2DCD1] bg-white px-3.5 py-2 text-xs font-semibold text-[#1B4332]"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
                 Làm mới
@@ -260,7 +349,7 @@ export default function App() {
                       <th className="px-3 py-2.5">Mã Đơn</th>
                       <th className="px-3 py-2.5">Thời gian</th>
                       <th className="px-3 py-2.5">Địa chỉ nhận hàng</th>
-                      <th className="px-3 py-2.5">Sản phẩm &amp; Lô FEFO đã xuất</th>
+                      <th className="px-3 py-2.5">Sản phẩm đã đặt</th>
                       <th className="px-3 py-2.5">Chiết khấu</th>
                       <th className="px-3 py-2.5">Tổng thanh toán</th>
                     </tr>
@@ -269,15 +358,21 @@ export default function App() {
                     {myOrders.length === 0 ? (
                       <tr>
                         <td colSpan={6} className="py-10 text-center text-[#7A7469]">
-                          Bạn chưa có đơn hàng nào. Hãy bấm nút{' '}
-                          <strong>Tư vấn Trà &amp; Chốt đơn AI ✨</strong> ở góc dưới phải để đặt
-                          thử!
+                          <p>Bạn chưa có đơn hàng nào.</p>
+                          <button
+                            type="button"
+                            onClick={() => handleSelectTab('assistant')}
+                            className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#1B4332] px-4 py-2 text-xs font-bold text-white hover:bg-[#143625]"
+                          >
+                            <Sparkles className="h-3.5 w-3.5 text-[#F5D693]" />
+                            Trò chuyện cùng Trợ lý Trà AI để đặt hàng →
+                          </button>
                         </td>
                       </tr>
                     ) : (
                       myOrders.map((o) => (
                         <tr key={o.order_id} className="hover:bg-[#FAF8F5]/70">
-                          <td className="px-3 py-2.5 font-mono font-bold text-[#143625]">
+                          <td className="px-3 py-2.5 font-mono font-bold text-[#1B4332]">
                             {o.order_id}
                           </td>
                           <td className="px-3 py-2.5 text-[#5A554B]">{o.created_at}</td>
@@ -285,7 +380,6 @@ export default function App() {
                           <td className="px-3 py-2.5">
                             {o.items.map((it) => (
                               <div key={it.item_id}>
-                                <code className="text-[#143625]">{it.batch_id}</code> —{' '}
                                 {it.product_name} (
                                 <strong>
                                   {it.quantity} {it.unit}
@@ -297,7 +391,7 @@ export default function App() {
                           <td className="px-3 py-2.5 text-[#9A6B27]">
                             {Math.round(o.discount_rate * 100)}% (-{formatVnd(o.discount_amount)})
                           </td>
-                          <td className="px-3 py-2.5 font-bold text-[#143625]">
+                          <td className="px-3 py-2.5 font-bold text-[#1B4332]">
                             {formatVnd(o.final_amount)}
                           </td>
                         </tr>
@@ -311,44 +405,42 @@ export default function App() {
         )}
       </main>
 
-      <footer className="mt-12 border-t border-[#E7E2D8] bg-white">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-7 text-xs text-[#6B665C] sm:px-6 lg:px-8">
-          <div>
-            <strong className="font-serif text-sm text-[#143625]">
-              Chè OCOP Thái Nguyên — OCOPTea AI
-            </strong>
-            <p className="mt-1">
-              Đồ án Tốt nghiệp ICTU • Hệ thống Đa tác tử Tư vấn Thương mại &amp; Kho vận FEFO ACID
-            </p>
+      {activeTab !== 'assistant' && (
+        <footer className="mt-12 border-t border-[#E7E2D8] bg-white">
+          <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-4 py-7 text-xs text-[#6B665C] lg:px-8">
+            <div>
+              <strong className="font-sans text-sm font-semibold text-[#1B4332]">
+                Chè OCOP Thái Nguyên — OCOPTea
+              </strong>
+              <p className="mt-1 text-[#4B5563]">
+                Đặc sản Chè Tân Cương chuẩn OCOP 3–5 sao • Tư vấn thưởng trà &amp; quà biếu cùng Nghệ nhân Trà
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => handleSelectTab('assistant')}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#DCE4DD] bg-[#F7FAF7] px-3 py-1.5 font-medium text-[#1B4332] hover:border-[#1B4332]"
+              >
+                <Sparkles className="h-3.5 w-3.5 text-[#1B4332]" />
+                Trợ lý Trà AI
+              </button>
+            </div>
           </div>
-          <div className="flex flex-wrap gap-2">
-            <a
-              href="/docs"
-              target="_blank"
-              rel="noreferrer"
-              className="rounded-lg border border-[#E2DCD1] bg-[#FAF8F5] px-3 py-1.5 font-semibold text-[#143625] hover:border-[#C8963E]"
-            >
-              📘 Swagger API
-            </a>
-          </div>
-        </div>
-      </footer>
+        </footer>
+      )}
 
-      <MultiAgentChatWidget
-        isOpen={chatOpen}
-        onToggleOpen={setChatOpen}
-        pendingPrompt={pendingPrompt}
-        onConsumePendingPrompt={() => setPendingPrompt(null)}
-        threadId={threadId}
-        token={token}
-        user={user}
-        cart={cart}
-        onCartUpdate={setCart}
-        onOrderCompleted={() => {
-          loadProducts();
-          if (token) loadCustomerOrders(token);
+      <ProductDetailModal
+        product={detailProduct}
+        onClose={() => setDetailProduct(null)}
+        onAskPrice={(p) => handleAskAgent(`Báo giá sỉ 10 ${p.unit} ${p.name} (${p.id})`)}
+        onOrderNow={(p) => {
+          if (!user) {
+            handleRequireLogin(`Vui lòng đăng nhập tài khoản Khách hàng để đặt mua ${p.name}.`);
+            return;
+          }
+          handleAskAgent(`Tôi muốn đặt mua 2 ${p.unit} ${p.name} (${p.id})`);
         }}
-        onRequireLogin={handleRequireLogin}
       />
 
       <CustomerAuthModal

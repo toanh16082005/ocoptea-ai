@@ -1,0 +1,341 @@
+{
+  "metadata": {
+    "title": "Bộ FAQ Kiến thức Thưởng trà, Pha chế & Bảo quản Chè OCOP Thái Nguyên",
+    "project": "OCOPTea AI — Multi-Agent Commerce & FEFO Warehouse",
+    "version": "1.0.0",
+    "total_faqs": 25,
+    "domain": "Chè OCOP 3–5 sao Thái Nguyên (Tứ đại danh trà)",
+    "guardrails_aligned": {
+      "brew_temp": "80°C - 85°C (cấm nước sôi 100°C)",
+      "fefo_peak_aroma_days": 180,
+      "wholesale_tiers": "5kg (-10%), 10kg (-15%), 20kg (-20%)"
+    }
+  },
+  "faqs": [
+    {
+      "faq_id": "FAQ-01",
+      "category": "brewing",
+      "question": "Nhiệt độ nước pha chuẩn cho chè xanh Thái Nguyên là bao nhiêu? Có dùng nước sôi 100°C được không?",
+      "keywords": ["nhiet do", "nuoc soi", "100 do", "80-85", "chay che", "pha tra", "ham tra"],
+      "answer": "Nhiệt độ nước chuẩn nhất để pha chè xanh Thái Nguyên là **80°C – 85°C**, tuyệt đối **không dùng nước sôi 100°C**. Nước 100°C sẽ làm 'cháy chè', phá vỡ cấu trúc búp non, khiến hương cốm non bay mất, nước trà bị đỏ đục và xuất hiện vị đắng chát gắt. Mẹo thực tế: sau khi đun sôi nước lọc, hãy rót ra chuyên hoặc mở nắp ấm để nguội khoảng 2–3 phút là đạt chuẩn 80°C–85°C.",
+      "related_products": ["TN-DINH-01", "TN-NON-01", "TN-MOC-01"],
+      "follow_up_suggestions": [
+        "Định lượng trà và thời gian hãm chuẩn cho ấm 200ml?",
+        "Nên dùng ấm tử sa hay ấm sứ Bát Tràng để pha chè Thái Nguyên?",
+        "Phân biệt Chè Đinh Ngọc và Chè Nõn Tôm?"
+      ]
+    },
+    {
+      "faq_id": "FAQ-02",
+      "category": "brewing",
+      "question": "Định lượng trà, lượng nước và thời gian hãm chuẩn cho 1 ấm trà ngon là bao nhiêu?",
+      "keywords": ["dinh luong", "bao nhieu gram", "thoi gian ham", "bao nhieu giay", "may nuoc", "am 200ml"],
+      "answer": "Tỷ lệ vàng chuẩn Nghệ nhân cho ấm dung tích **200ml**: dùng **7g – 8g trà** (khoảng 1 nhúm đầy tay). Các bước pha: (1) Tráng nóng ấm chén; (2) Đánh thức trà nhanh trong **3–5 giây** bằng nước 80°C–85°C rồi đổ bỏ nước tráng; (3) Rót 200ml nước **80°C–85°C**, hãm **35–45 giây** ở nước đầu rồi rót hết ra chuyên (không ngâm bã lâu trong ấm). Từ nước 2–5 tăng thêm 10–15 giây mỗi lượt; chè Tân Cương chuẩn bền tới 5–6 tuần nước.",
+      "related_products": ["TN-NON-01", "TN-MOC-01", "TN-DINH-02"],
+      "follow_up_suggestions": [
+        "Vì sao pha trà hay bị đỏ nước hoặc chát gắt?",
+        "Cách pha Trà Sen Bách Diệp giữ trọn hương sen?",
+        "Báo giá 2kg Chè Nõn Tôm Đặc Biệt TN-NON-01"
+      ]
+    },
+    {
+      "faq_id": "FAQ-03",
+      "category": "brewing",
+      "question": "Vì sao pha chè Thái Nguyên bị đỏ nước, đục nước hoặc vị đắng chát gắt? Cách khắc phục?",
+      "keywords": ["do nuoc", "duc nuoc", "dang gat", "chat gat", "bi chay", "khac phuc"],
+      "answer": "Có 4 nguyên nhân phổ biến làm nước trà bị đỏ hoặc chát gắt: (1) Dùng nước quá nóng (95°C–100°C) làm cháy lá non; (2) Hãm quá lâu (trên 1–2 phút) hoặc không rót cạn nước ra chuyên sau khi hãm khiến tanin tiết ra quá mức; (3) Dùng nước máy nhiều clo hoặc nước giếng nhiễm sắt/canxi; (4) Cho quá nhiều trà so với dung tích ấm. Cách khắc phục: hạ nhiệt về **80°C–85°C**, dùng nước lọc/nước suối mềm, hãm đúng **35–45 giây** và mở hé nắp ấm giữa các lượt pha để bã trà không bị om nhiệt.",
+      "related_products": ["TN-NON-01", "TN-DINH-01", "TN-MOC-03"],
+      "follow_up_suggestions": [
+        "Nên dùng loại nước và ấm nào để pha chè ngon nhất?",
+        "Cách bảo quản chè sau khi mở túi để không bị mất màu nước?",
+        "Gợi ý dòng trà vị dịu nhẹ, ít chát"
+      ]
+    },
+    {
+      "faq_id": "FAQ-04",
+      "category": "brewing",
+      "question": "Nên dùng loại nước và ấm trà nào để pha Chè OCOP Thái Nguyên ngon nhất?",
+      "keywords": ["nuoc pha tra", "am tu sa", "am su", "bat trang", "nuoc suoi", "nuoc may"],
+      "answer": "Dân sành trà có câu 'Nhất thủy, nhì trà, tam pha, tứ ấm': (1) **Về nước:** Ưu tiên nước suối tinh khiết, nước mưa sạch hoặc nước lọc RO có độ khoáng nhẹ (TDS thấp); tránh nước máy nồng mùi clo hoặc nước khoáng có hàm lượng canxi cao vì làm xỉn màu nước xanh vàng. (2) **Về ấm:** Ấm **sứ trắng Bát Tràng** hoặc **ấm thủy tinh** giữ hương cốm non thanh thoát và dễ ngắm màu nước xanh mật ong; **ấm Tử Sa** thành mỏng giữ nhiệt tốt, giúp vị trà đượm và tròn vị hơn theo thời gian (lưu ý chỉ dùng 1 ấm Tử Sa cho 1 dòng trà xanh riêng biệt).",
+      "related_products": ["TN-BOX-TRIKY-01", "TN-DINH-01", "TN-NON-02"],
+      "follow_up_suggestions": [
+        "Xem Hộp Quà Trà Tri Kỷ Kèm Ấm Tử Sa TN-BOX-TRIKY-01",
+        "Đơn sỉ bao nhiêu kg thì được tặng ấm Bát Tràng?",
+        "Định lượng trà chuẩn cho ấm 200ml?"
+      ]
+    },
+    {
+      "faq_id": "FAQ-05",
+      "category": "brewing",
+      "question": "Cách pha Trà ướp hoa (Trà Sen, Hoa Nhài, Hoa Bưởi), Hồng Trà và Bột Matcha có khác chè xanh mộc không?",
+      "keywords": ["pha tra sen", "pha tra nhai", "pha hong tra", "pha matcha", "uop hoa"],
+      "answer": "Có sự điều chỉnh nhẹ theo từng dòng: (1) **Trà ướp hoa tự nhiên (`TN-HOA-SEN-01`, `TN-HOA-NHAI-01`, `TN-HOA-BUOI-01`):** Pha ở **80°C–85°C**, tuyệt đối **không tráng trà quá lâu** (chỉ tráng nhanh 2 giây hoặc bỏ qua bước tráng với Trà Sen Bách Diệp) để không làm trôi lớp hương gạo sen quý giá. (2) **Hồng Trà lên men (`TN-HONGTRA-01`):** Có thể dùng nước **85°C–90°C**, hãm 45–60 giây để lên màu hổ phách sáng và vị ngọt mật ong. (3) **Bột Matcha (`TN-MATCHA-01`):** Dùng 2g bột với 60–70ml nước **80°C**, đánh tan bằng chổi Chasen theo hình chữ W/M.",
+      "related_products": ["TN-HOA-SEN-01", "TN-HOA-NHAI-01", "TN-HONGTRA-01", "TN-MATCHA-01"],
+      "follow_up_suggestions": [
+        "Giới thiệu Trà Sen Bách Diệp Tân Cương Thượng Hạng TN-HOA-SEN-01",
+        "Báo giá 1kg Trà Ướp Hoa Nhài Tự Nhiên TN-HOA-NHAI-01",
+        "Hồng Trà Thái Nguyên có gây mất ngủ không?"
+      ]
+    },
+    {
+      "faq_id": "FAQ-06",
+      "category": "storage",
+      "question": "Cách bảo quản chè Thái Nguyên sau khi cắt túi hút chân không để giữ hương cốm non lâu nhất?",
+      "keywords": ["bao quan", "cat tui", "hut chan khong", "giu huong", "hu dung tra", "mat mui"],
+      "answer": "Chè xanh Thái Nguyên rất dễ hút ẩm, hút mùi lạ và bị oxy hóa bởi ánh sáng. Sau khi cắt túi hút chân không, bạn nên tuân thủ **nguyên tắc 4 tránh** (Tránh ẩm – Tránh sáng – Tránh nóng – Tránh mùi): (1) Chuyển ngay vào **hũ gốm sứ nắp kín, hộp thiếc 2 nắp hoặc lọ thủy tinh tối màu** có gioăng cao su; (2) Chia nhỏ phần dùng trong 7–10 ngày vào hũ riêng để tránh mở nắp nhiều lần; (3) Đặt nơi khô ráo, thoáng mát, tránh ánh nắng trực tiếp và tránh để cạnh gia vị/cà phê; (4) Luôn dùng muỗng khô múc trà, không dùng tay ướt.",
+      "related_products": ["TN-DINH-01", "TN-NON-01", "TN-BOX-PHUQUY-01"],
+      "follow_up_suggestions": [
+        "Có nên bảo quản chè Thái Nguyên trong tủ lạnh không?",
+        "Hạn sử dụng tối ưu của chè Thái Nguyên là bao lâu?",
+        "Chè bị ẩm nhẹ có xử lý lại được không?"
+      ]
+    },
+    {
+      "faq_id": "FAQ-07",
+      "category": "storage",
+      "question": "Có nên để chè xanh Thái Nguyên trong tủ lạnh (ngăn mát hoặc ngăn đông) không?",
+      "keywords": ["tu lanh", "ngan mat", "ngan dong", "bao quan lanh"],
+      "answer": "**Chỉ nên để tủ lạnh nếu túi chè còn nguyên hút chân không chưa bóc** (bọc thêm 1 lớp túi zip kín tránh lẫn mùi thực phẩm). **Không nên** để chè đã mở túi ra vào tủ lạnh thường xuyên, vì sự chênh lệch nhiệt độ mỗi lần mở ra sẽ làm hơi nước ngưng tụ vào cánh trà khô, khiến trà nhanh bị ẩm, xỉn màu nước và mất hương cốm non. Nếu lấy túi nguyên từ tủ lạnh ra, hãy để cân bằng về nhiệt độ phòng khoảng 30–60 phút rồi mới cắt túi.",
+      "related_products": ["TN-NON-01", "TN-DINH-04", "TN-HOA-SEN-01"],
+      "follow_up_suggestions": [
+        "Cách bảo quản chè sau khi đã cắt túi hút chân không?",
+        "Tại sao HTX quản lý tồn kho theo mốc 180 ngày (6 tháng)?",
+        "Cách nhận biết chè Tân Cương mới sao?"
+      ]
+    },
+    {
+      "faq_id": "FAQ-08",
+      "category": "storage",
+      "question": "Chè Thái Nguyên để được bao lâu? Vì sao HTX đặc biệt chú trọng mốc 180 ngày (6 tháng)?",
+      "keywords": ["han su dung", "de duoc bao lau", "180 ngay", "6 thang", "fefo", "huong com"],
+      "answer": "Về mặt an toàn thực phẩm, chè hút chân không chuẩn có hạn sử dụng **12 tháng** kể từ ngày sao sấy. Tuy nhiên, đối với đặc sản chè xanh Thái Nguyên, **0–180 ngày (6 tháng đầu)** là giai đoạn vàng giữ trọn hương cốm non và màu nước xanh vàng sáng nhất. Sau mốc **180 ngày**, tinh dầu hương cốm bắt đầu suy giảm tự nhiên. Vì vậy hệ thống **OCOPTea AI** áp dụng chiến lược **FEFO (First Expired, First Out)** — luôn ưu tiên xuất lô sao sớm còn trong hạn tối ưu và cảnh báo tự động cho HTX khi lô vượt 180 ngày.",
+      "related_products": ["TN-DINH-01", "TN-NON-01", "TN-MOC-01"],
+      "follow_up_suggestions": [
+        "Phân biệt chè Vụ Xuân và Vụ Thu Thái Nguyên?",
+        "Cách bảo quản chè giữ hương lâu nhất sau khi mở túi?",
+        "Kiểm tra tồn kho Chè Nõn Tôm TN-NON-01"
+      ]
+    },
+    {
+      "faq_id": "FAQ-09",
+      "category": "storage",
+      "question": "Nếu chè lỡ bị ẩm nhẹ hoặc hơi bay mùi thì có cách nào khắc phục không?",
+      "keywords": ["bi am", "bay mui", "sao lai", "moc", "xu ly che am"],
+      "answer": "Trước hết hãy kiểm tra kỹ: nếu chè xuất hiện **mùi mốc chua, vón cục hoặc đốm mốc xanh/xám** thì tuyệt đối không dùng để bảo vệ sức khỏe. Nếu chè chỉ bị **hơi ỉu/ẩm nhẹ** do quên đậy kín nắp (vẫn sạch, không mốc), bạn có thể trải mỏng trà lên chảo khô sạch hoặc giấy nến trong nồi chiên không dầu ở nhiệt độ thấp **70°C–80°C trong 3–5 phút** (đảo nhẹ tay cho ráo ẩm rồi để nguội hẳn trước khi cất vào hũ kín). Lưu ý: không để nhiệt quá cao sẽ làm khét cánh trà.",
+      "related_products": ["TN-MOC-01", "TN-BUP-01"],
+      "follow_up_suggestions": [
+        "Cánh trà có lớp lông trắng có phải bị mốc không?",
+        "Cách bảo quản chè đúng chuẩn tránh bị ẩm?",
+        "Báo giá Chè Móc Câu Đặc Biệt TN-MOC-01"
+      ]
+    },
+    {
+      "faq_id": "FAQ-10",
+      "category": "origin_season",
+      "question": "Phân biệt chè Vụ Xuân, Vụ Hạ và Vụ Thu Thái Nguyên — chè vụ nào ngon nhất?",
+      "keywords": ["vu xuan", "vu thu", "vu ha", "mua vu", "vu nao ngon nhat"],
+      "answer": "Mỗi mùa vụ ở Thái Nguyên mang một sắc thái riêng: (1) **Vụ Xuân (tháng 2–4):** Búp chè tích dưỡng chất qua mùa đông, nhiều sương sớm nên cánh mẩy, vị đậm đà, hậu ngọt sâu và bền nước. (2) **Vụ Hạ (tháng 5–7):** Nắng gắt, lượng tanin cao hơn nên vị chát rõ — hợp người gu trà đậm và đặc biệt dùng làm trà nguyên liệu ướp hoa Sen/Hoa Nhài mùa hè. (3) **Vụ Thu (tháng 8–10):** Khí hậu mát mẻ, biên độ nhiệt ngày đêm lý tưởng — được giới sành trà đánh giá là **vụ thơm hương cốm non và ngọt hậu hài hòa nhất trong năm**.",
+      "related_products": ["TN-NON-05", "TN-DINH-02", "TN-HOA-SEN-01"],
+      "follow_up_suggestions": [
+        "Tứ đại danh trà Thái Nguyên gồm những vùng nào?",
+        "Giới thiệu Chè Nõn Tôm Thượng Ty Vụ Thu TN-NON-05",
+        "Hạn hương tối ưu của mỗi mẻ sao sấy là bao lâu?"
+      ]
+    },
+    {
+      "faq_id": "FAQ-11",
+      "category": "origin_season",
+      "question": "'Tứ đại danh trà' Thái Nguyên gồm những vùng nào? Mỗi vùng có đặc trưng gì?",
+      "keywords": ["tu dai danh tra", "tan cuong", "la bang", "trai cai", "khe coc", "vung nguyen lieu"],
+      "answer": "Thái Nguyên nổi tiếng với **Tứ đại danh trà** gắn liền 4 tiểu vùng thổ nhưỡng đặc biệt: (1) **Tân Cương (TP. Thái Nguyên):** Đứng đầu danh tiếng với đất phù sa cổ ven sông Công, cho hương cốm non nức mũi, nước xanh vàng sánh và hậu ngọt sâu. (2) **La Bằng (Đại Từ):** Dưới chân dãy Tam Đảo mát mẻ quanh năm, vị thanh tao, ít chát, ngọt dịu. (3) **Trại Cài (Đồng Hỷ):** Vị đậm đà, tiền chát rõ rệt, hậu ngọt bền — rất hợp người uống gu đậm. (4) **Khe Cốc (Phú Lương):** Đất đồi giàu khoáng, cánh trà chắc đẹp, nổi bật ở các dòng trà an toàn và hữu cơ.",
+      "related_products": ["TN-DINH-01", "TN-NON-04", "TN-MOC-02", "TN-COTHU-01"],
+      "follow_up_suggestions": [
+        "Phân biệt Chè Đinh, Nõn Tôm, Móc Câu và Trà Búp?",
+        "Tiêu chuẩn hái 1 tôm 1 lá nghĩa là gì?",
+        "Xem các dòng trà OCOP 5 sao vùng Tân Cương"
+      ]
+    },
+    {
+      "faq_id": "FAQ-12",
+      "category": "origin_season",
+      "question": "Tiêu chuẩn thu hái '1 tôm', '1 tôm 1 lá' và '1 tôm 2 lá' khác nhau như thế nào?",
+      "keywords": ["1 tom", "1 tom 1 la", "1 tom 2 la", "tieu chuan hai", "thu hai"],
+      "answer": "Thu hái thủ công vào sáng sớm (khi còn ngậm sương, tránh nắng gắt) quyết định trực tiếp phẩm cấp trà: (1) **1 tôm (đinh trà):** Chỉ ngắt duy nhất 1 búp non cuộn chặt như chiếc đinh nhỏ → tạo nên **Chè Đinh Ngọc / Đinh Tiến Vua** (cần tới 10–12kg búp tươi mới sao được 1kg trà khô). (2) **1 tôm 1 lá non:** 1 búp non kèm 1 lá non liền kề → tạo nên **Chè Nõn Tôm** thơm ngọt hài hòa. (3) **1 tôm 2 lá non:** 1 búp kèm 2 lá kế tiếp → tạo nên **Chè Móc Câu** cánh xoăn đậm vị và **Trà Búp** phổ thông dễ uống hằng ngày.",
+      "related_products": ["TN-DINH-01", "TN-NON-01", "TN-MOC-01", "TN-BUP-01"],
+      "follow_up_suggestions": [
+        "So sánh giá và đặc điểm Chè Đinh Ngọc với Chè Nõn Tôm?",
+        "Quy trình sao chảo gang truyền thống có gì đặc biệt?",
+        "Báo giá 5kg Chè Móc Câu Đặc Biệt TN-MOC-01"
+      ]
+    },
+    {
+      "faq_id": "FAQ-13",
+      "category": "origin_season",
+      "question": "Quy trình sao chảo gang truyền thống tạo nên hương cốm non đặc trưng như thế nào?",
+      "keywords": ["sao chao gang", "lay huong", "quy trinh che bien", "huong com non", "nghe nhan"],
+      "answer": "Sau khi thu hái, búp chè tươi được làm héo nhẹ rồi trải qua 5 công đoạn tinh tế: (1) **Diệt men (ốp chè)** trong tôn quay/chảo gang ở nhiệt độ chuẩn để khóa màu diệp lục xanh ngọc; (2) **Vò trà** giúp phá vỡ tế bào lá, tạo hình cánh xoăn nhỏ và tiết nhựa trà bám đều mặt cánh; (3) **Sao khô** giảm ẩm xuống dưới 5%; (4) **Sàng phân loại** tách cám và chọn cánh đồng đều; (5) **Lấy hương trên chảo gang** — nghệ nhân cảm nhận nhiệt trực tiếp bằng tay để đánh thức mùi **hương cốm non** tự nhiên 100% không hương liệu.",
+      "related_products": ["TN-DINH-01", "TN-MOC-03", "TN-NON-01"],
+      "follow_up_suggestions": [
+        "Cách nhận biết chè Tân Cương thật không tẩm hương liệu?",
+        "Nhiệt độ pha chuẩn để giữ trọn hương cốm non?",
+        "Xem các sản phẩm OCOP 5 sao của HTX"
+      ]
+    },
+    {
+      "faq_id": "FAQ-14",
+      "category": "quality_ocop",
+      "question": "Phân biệt nhanh 4 phẩm cấp chính: Chè Đinh Ngọc, Nõn Tôm, Móc Câu và Trà Búp?",
+      "keywords": ["phan biet", "so sanh", "pham cap", "che dinh", "non tom", "moc cau", "tra bup"],
+      "answer": "Bốn phẩm cấp chè Thái Nguyên xếp theo độ tuyển chọn từ cao xuống phổ thông: (1) **Chè Đinh Ngọc (OCOP 5 sao, ~1,6–3,2 triệu/kg):** Hái 1 tôm duy nhất, cánh nhỏ như đầu kim, nước xanh vàng sánh mật ong, ngọt sâu êm dịu — đỉnh cao biếu tặng VIP. (2) **Chè Nõn Tôm (OCOP 4–5 sao, ~700k–950k/kg):** Hái 1 tôm 1 lá non, hương cốm nồng nàn, hậu ngọt lâu — bán chạy nhất cho thưởng trà & quà biếu. (3) **Chè Móc Câu (OCOP 4 sao, ~400k–500k/kg):** Hái 1 tôm 2 lá, cánh cong hình móc câu, tiền chát rõ, đậm đà bền nước. (4) **Trà Búp (OCOP 3 sao, ~250k–350k/kg):** Vị truyền thống mộc mạc, kinh tế cho uống hằng ngày và văn phòng.",
+      "related_products": ["TN-DINH-01", "TN-NON-01", "TN-MOC-01", "TN-BUP-01"],
+      "follow_up_suggestions": [
+        "So sánh chi tiết TN-DINH-01 và TN-NON-01?",
+        "Tư vấn chọn hộp quà biếu Tết tầm 1–2 triệu?",
+        "Báo giá sỉ 10kg Chè Móc Câu TN-MOC-01"
+      ]
+    },
+    {
+      "faq_id": "FAQ-15",
+      "category": "quality_ocop",
+      "question": "Chứng nhận OCOP 3 sao, 4 sao và 5 sao đối với Chè Thái Nguyên có ý nghĩa gì?",
+      "keywords": ["ocop", "3 sao", "4 sao", "5 sao", "chung nhan", "tieu chuan"],
+      "answer": "**OCOP (One Commune One Product — Mỗi xã một sản phẩm)** là chương trình đánh giá chuẩn chất lượng quốc gia theo bộ tiêu chí nghiêm ngặt về vùng nguyên liệu, an toàn VietGAP/Hữu cơ, quy trình chế biến, truy xuất nguồn gốc và bao bì: **OCOP 3 sao** đạt chuẩn cấp huyện/tỉnh về chất lượng và an toàn thực phẩm; **OCOP 4 sao** đạt chuẩn cấp tỉnh chất lượng cao, hương vị và mẫu mã nổi bật; **OCOP 5 sao** là sản phẩm **đặc sản quốc gia** đạt tiêu chuẩn xuất khẩu, tinh hoa nhất của HTX (như Chè Đinh Ngọc `TN-DINH-01`, Chè Nõn Tôm Đặc Biệt `TN-NON-01`, các bộ Hộp Quà Biếu 5 sao).",
+      "related_products": ["TN-DINH-01", "TN-NON-01", "TN-BOX-TUQUY-01"],
+      "follow_up_suggestions": [
+        "Liệt kê các dòng chè OCOP 5 sao nổi bật nhất?",
+        "Xem các dòng Chè Móc Câu OCOP 4 sao?",
+        "Chính sách chiết khấu giá sỉ cho doanh nghiệp?"
+      ]
+    },
+    {
+      "faq_id": "FAQ-16",
+      "category": "quality_ocop",
+      "question": "Làm sao nhận biết Chè Tân Cương chính gốc và tránh mua phải chè pha trộn hương liệu?",
+      "keywords": ["nhan biet", "che that", "che gia", "huong lieu", "chinh goc", "phan biet that gia"],
+      "answer": "Bạn có thể kiểm tra nhanh qua **4 giác quan**: (1) **Cánh khô:** Cánh trà Tân Cương thật nhỏ, xoăn chắc, màu xanh đen ánh mốc câu tự nhiên, bóp nhẹ thấy giòn tan, tỏa mùi cốm dịu chứ không nồng hắc kiểu hương liệu. (2) **Màu nước:** Pha ở 80°C–85°C cho nước **xanh vàng trong sáng (màu mật ong nhạt)**, sánh mịn, không bị đục hay xanh lè bất thường. (3) **Vị trà:** Đặc trưng **'tiền chát dịu, hậu ngọt sâu'** lưu nơi cuống họng hàng chục phút (chè tẩm mì chính thường ngọt lợ ngay đầu lưỡi rồi mất nhanh). (4) **Bã trà:** Sau khi pha, lá bung đều xanh non, mềm dẻo, thấy rõ cấu trúc 1 tôm 1–2 lá nguyên vẹn.",
+      "related_products": ["TN-DINH-01", "TN-NON-01", "TN-DINH-04"],
+      "follow_up_suggestions": [
+        "Cánh trà có lớp tuyết trắng có phải mốc không?",
+        "Giới thiệu Trà Đinh Ngậm Sương Hữu Cơ TN-DINH-04",
+        "Cách pha trà đúng chuẩn để nước xanh trong?"
+      ]
+    },
+    {
+      "faq_id": "FAQ-17",
+      "category": "quality_ocop",
+      "question": "Trên cánh trà khô thấy lớp phấn/lông tơ màu trắng mịn có phải chè bị mốc không?",
+      "keywords": ["tuyet trang", "long to", "phan trang", "moc cau", "bi moc"],
+      "answer": "**Hoàn toàn không phải mốc!** Đó chính là **lớp lông tơ tự nhiên ('tuyết trà' hay 'mốc câu')** chỉ xuất hiện trên những búp tôm thật non của cây chè trung du Thái Nguyên và được giữ nguyên nhờ kỹ thuật sao tay khéo léo. Dấu hiệu phân biệt cực dễ: **tuyết trà thật** mịn đều ôm sát búp non, cánh khô giòn, mùi thơm cốm non; còn **nấm mốc** sẽ có mùi hôi ẩm, cánh trà mềm ỉu và đốm mốc loang lổ không đều.",
+      "related_products": ["TN-DINH-01", "TN-NON-01", "TN-DINH-04"],
+      "follow_up_suggestions": [
+        "Cách nhận biết chè Tân Cương chính gốc?",
+        "Cách bảo quản chè tránh bị ẩm mốc?",
+        "Báo giá 1kg Chè Đinh Ngọc TN-DINH-01"
+      ]
+    },
+    {
+      "faq_id": "FAQ-18",
+      "category": "selection_gift",
+      "question": "Muốn mua trà làm quà biếu sếp, đối tác VIP hoặc quà Tết nên chọn sản phẩm nào?",
+      "keywords": ["qua bieu", "bieu sep", "doi tac", "qua tet", "hop qua", "tang khach"],
+      "answer": "Để biếu tặng trang trọng và mang đậm bản sắc Thái Nguyên, bạn có thể chọn theo ngân sách: (1) **Phân khúc 800k – 1,2 triệu/hộp:** *Hộp Quà Bát Giác Phú Quý* (`TN-BOX-PHUQUY-01`, 800k), *Hộp Quà Trống Đồng Ép Kim* (`TN-BOX-TRONGDONG-01`, 950k, OCOP 5 sao) hoặc *Set Trà Tứ Quý 4 dòng tinh hoa* (`TN-BOX-TUQUY-01`, 1,2 triệu, OCOP 5 sao). (2) **Phân khúc VIP 1,8 – 2,6 triệu/hộp:** *Hộp Quà Gỗ Trà Đinh Song Hỷ* (`TN-BOX-SONGHY-01`, 1,8 triệu) hoặc *Hộp Quà Tri Kỷ Kèm Ấm Tử Sa* (`TN-BOX-TRIKY-01`, 2,6 triệu). Mua từ 5 hộp được giảm ngay **10%**, từ 10 hộp giảm **15%**, từ 20 hộp giảm **20%**!",
+      "related_products": ["TN-BOX-TUQUY-01", "TN-BOX-SONGHY-01", "TN-BOX-TRIKY-01", "TN-BOX-TRONGDONG-01"],
+      "follow_up_suggestions": [
+        "Báo giá 5 hộp Set Trà Tứ Quý TN-BOX-TUQUY-01",
+        "Báo giá 10 hộp Hộp Quà Gỗ Trà Đinh Song Hỷ TN-BOX-SONGHY-01",
+        "Xem thêm Trà Sen Bách Diệp làm quà biếu cao cấp"
+      ]
+    },
+    {
+      "faq_id": "FAQ-19",
+      "category": "selection_gift",
+      "question": "Người mới tập uống trà hoặc người thích vị dịu nhẹ, ít chát nên chọn loại nào?",
+      "keywords": ["moi tap uong", "it chat", "diu nhe", "khong dang", "phu nu", "nguoi lon tuoi"],
+      "answer": "Nếu mới bắt đầu thưởng trà hoặc chuộng vị thanh nhẹ, êm dịu, bạn nên chọn: (1) **Chè Đinh Ngọc / Nõn Tôm** (`TN-NON-01`, `TN-NON-02`): tỷ lệ búp non cao nên vị chát rất dịu, ngọt hậu thanh thoát. (2) **Trà Ướp Hoa Nhài Tự Nhiên** (`TN-HOA-NHAI-01`, 650k/kg) hoặc **Trà Ướp Hoa Bưởi** (`TN-HOA-BUOI-01`, 550k/kg): hương hoa thư thái, dễ uống. (3) **Hồng Trà Thái Nguyên** (`TN-HONGTRA-01`, 600k/kg): lên men tự nhiên, không chát, vị ngọt mật ong và rất êm bụng. Mẹo pha cho người mới: giảm lượng trà còn 5g/200ml và hãm nhanh 25–30 giây.",
+      "related_products": ["TN-HOA-NHAI-01", "TN-HONGTRA-01", "TN-NON-02"],
+      "follow_up_suggestions": [
+        "Giới thiệu Hồng Trà Thái Nguyên TN-HONGTRA-01",
+        "Uống trà xanh có gây mất ngủ không?",
+        "Báo giá 2kg Trà Ướp Hoa Nhài TN-HOA-NHAI-01"
+      ]
+    },
+    {
+      "faq_id": "FAQ-20",
+      "category": "selection_gift",
+      "question": "Người sành trà lâu năm thích gu đậm, 'tiền chát hậu ngọt' rõ rệt nên chọn dòng nào?",
+      "keywords": ["sanh tra", "gu dam", "tien chat hau ngot", "dam da", "ben nuoc"],
+      "answer": "Với người nghiện trà gu đậm truyền thống, 3 lựa chọn chuẩn vị nhất là: (1) **Chè Móc Câu Đặc Biệt Tân Cương** (`TN-MOC-01`, 500k/kg) hoặc **Chè Móc Câu Cổ Truyền** (`TN-MOC-03`, 400k/kg) — nổi tiếng tiền chát sắc nét, hậu ngọt sâu và rất được nước. (2) **Chè Nõn Tôm Cánh Hạc / Hảo Hạng Phúc Trìu** (`TN-NON-03`, `TN-NON-04`) — cân bằng giữa độ đậm của móc câu và hương cốm ngọt của nõn tôm. (3) **Trà Búp Cổ Thụ Đồi Chè** (`TN-COTHU-01`, 550k/kg) — nội chất dày, uống tới nước thứ 6 vẫn đậm hương.",
+      "related_products": ["TN-MOC-01", "TN-MOC-03", "TN-COTHU-01", "TN-NON-04"],
+      "follow_up_suggestions": [
+        "Báo giá sỉ 10kg Chè Móc Câu Đặc Biệt TN-MOC-01",
+        "So sánh Chè Móc Câu TN-MOC-01 và Chè Nõn Tôm TN-NON-01?",
+        "Trà Búp Cổ Thụ TN-COTHU-01 có đặc điểm gì?"
+      ]
+    },
+    {
+      "faq_id": "FAQ-21",
+      "category": "selection_gift",
+      "question": "Mua sỉ cho đại lý, văn phòng hoặc đặt quà doanh nghiệp có bảng chiết khấu như thế nào?",
+      "keywords": ["gia si", "chiet khau", "dai ly", "doanh nghiep", "5kg", "10kg", "20kg", "qua tang"],
+      "answer": "Hợp tác xã áp dụng thống nhất **Chính sách Chiết khấu Giá sỉ Bậc thang** công khai cho mọi đơn hàng (cộng dồn khối lượng/số hộp): (1) **Dưới 5 kg/hộp:** Giá niêm yết (**0%**), tặng túi hút chân không + thiệp hướng dẫn pha nghệ nhân; (2) **Từ 5 kg/hộp:** Giảm **10%** + Miễn phí vận chuyển toàn quốc + Túi xách quà biếu cao cấp; (3) **Từ 10 kg/hộp:** Giảm **15%** + Miễn phí vận chuyển + Tặng ấm gốm Bát Tràng cao cấp (350.000đ); (4) **Từ 20 kg/hộp:** Giảm **20%** (mức giá đại lý cấp 1) + Tặng bộ ấm chén Tử Sa cao cấp.",
+      "related_products": ["TN-MOC-01", "TN-NON-01", "TN-BOX-TUQUY-01"],
+      "follow_up_suggestions": [
+        "Tính báo giá sỉ 10kg Chè Nõn Tôm TN-NON-01",
+        "Tính báo giá đại lý 20kg Trà Búp TN-BUP-01",
+        "Báo giá 5 hộp quà Set Trà Tứ Quý TN-BOX-TUQUY-01"
+      ]
+    },
+    {
+      "faq_id": "FAQ-22",
+      "category": "health_lifestyle",
+      "question": "Uống chè xanh Thái Nguyên có gây mất ngủ không? Nên uống vào thời điểm nào trong ngày?",
+      "keywords": ["mat ngu", "kho ngu", "caffeine", "uong buoi toi", "khung gio", "thoi diem"],
+      "answer": "Trong chè xanh tự nhiên có hàm lượng **Caffeine** giúp tỉnh táo tập trung kết hợp cùng axit amin **L-Theanine** giúp thư giãn tinh thần. Với người nhạy cảm caffeine, uống trà đặc sau **16h–17h chiều** có thể gây khó ngủ. Thời điểm thưởng trà lý tưởng nhất là **buổi sáng sau ăn sáng 30 phút** và **đầu giờ chiều (13h30–15h)** để làm việc minh mẫn. Nếu muốn uống buổi tối mà không lo mất ngủ, hãy chọn **Trà ướp hoa pha loãng** hoặc **Hồng Trà** hãm nhẹ.",
+      "related_products": ["TN-HOA-NHAI-01", "TN-HONGTRA-01", "TN-NON-02"],
+      "follow_up_suggestions": [
+        "Có nên uống trà khi bụng đói không?",
+        "Lợi ích sức khỏe của chè xanh Thái Nguyên là gì?",
+        "Giới thiệu dòng trà dịu nhẹ ít chát"
+      ]
+    },
+    {
+      "faq_id": "FAQ-23",
+      "category": "health_lifestyle",
+      "question": "Có nên uống chè Thái Nguyên khi bụng đói hoặc ngay sau bữa ăn không?",
+      "keywords": ["bung doi", "say tra", "sau bua an", "da day", "bao tu"],
+      "answer": "**Không nên** uống trà đặc lúc bụng đang hoàn toàn đói vì tanin và caffeine dễ kích thích niêm mạc dạ dày, gây cảm giác cồn cào hoặc 'say trà' (chóng mặt nhẹ, bồn chồn). Cũng nên đợi **20–30 phút sau bữa ăn** hãy uống trà để không ảnh hưởng tới quá trình hấp thu sắt từ thức ăn. Thưởng trà kèm một chút bánh đậu xanh, kẹo lạc hoặc mứt sen sẽ giúp hương vị thăng hoa và rất êm dạ dày.",
+      "related_products": ["TN-NON-01", "TN-DINH-01", "TN-HONGTRA-01"],
+      "follow_up_suggestions": [
+        "Uống trà vào khung giờ nào là tốt nhất?",
+        "Người mới tập uống trà nên chọn loại nào êm bụng?",
+        "Phân biệt các phẩm cấp chè OCOP Thái Nguyên"
+      ]
+    },
+    {
+      "faq_id": "FAQ-24",
+      "category": "health_lifestyle",
+      "question": "Chè xanh Thái Nguyên mang lại những lợi ích sức khỏe nổi bật nào?",
+      "keywords": ["tac dung", "loi ich", "suc khoe", "egcg", "chong oxy hoa", "giam can", "tinh tao"],
+      "answer": "Chè xanh Thái Nguyên sao mộc tự nhiên giàu hợp chất sinh học quý: (1) **EGCG & Polyphenol (Catechin):** Chống oxy hóa mạnh, hỗ trợ bảo vệ tim mạch và làm chậm lão hóa; (2) **L-Theanine kết hợp Caffeine tự nhiên:** Giúp tỉnh táo êm dịu, giảm căng thẳng và tăng tập trung làm việc; (3) **Hỗ trợ chuyển hóa & tiêu hóa:** Uống trà ấm sau bữa ăn 30 phút giúp giảm ngấy, hỗ trợ kiểm soát mỡ máu và cân nặng; (4) **Kháng khuẩn khoang miệng tự nhiên.** Lưu ý pha ở **80°C–85°C** để bảo toàn tối đa hoạt chất EGCG và vitamin C trong lá trà.",
+      "related_products": ["TN-DINH-04", "TN-LONGVAN-01", "TN-MATCHA-01"],
+      "follow_up_suggestions": [
+        "Giới thiệu Trà Đinh Ngậm Sương Hữu Cơ TN-DINH-04",
+        "Giới thiệu Bột Matcha Trà Xanh Búp Non TN-MATCHA-01",
+        "Nhiệt độ pha trà nào giữ được nhiều dưỡng chất nhất?"
+      ]
+    },
+    {
+      "faq_id": "FAQ-25",
+      "category": "health_lifestyle",
+      "question": "Phụ nữ mang thai hoặc người huyết áp thấp có uống được chè xanh Thái Nguyên không?",
+      "keywords": ["mang thai", "ba bau", "huyet ap thap", "tim mach", "luu y suc khoe"],
+      "answer": "Người có thể trạng nhạy cảm vẫn có thể thưởng trà nếu điều chỉnh liều lượng khoa học: (1) **Phụ nữ mang thai / cho con bú:** Chỉ nên uống rất loãng, tối đa 1–2 chén nhỏ buổi sáng (giữ tổng lượng caffeine thấp), tránh trà đặc và nên tham khảo bác sĩ sản khoa. (2) **Người huyết áp thấp:** Tránh uống trà quá đặc khi đói; nên ăn nhẹ trước khi uống và pha loãng ấm **80°C–85°C** (có thể chọn **Hồng Trà** ấm bụng `TN-HONGTRA-01`).",
+      "related_products": ["TN-HONGTRA-01", "TN-HOA-NHAI-01"],
+      "follow_up_suggestions": [
+        "Giới thiệu Hồng Trà Thái Nguyên TN-HONGTRA-01",
+        "Cách pha trà dịu nhẹ cho người ít uống trà?",
+        "Xem toàn bộ danh mục 28 dòng Chè OCOP"
+      ]
+    }
+  ]
+}

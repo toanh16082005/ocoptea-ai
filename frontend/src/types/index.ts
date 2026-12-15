@@ -70,15 +70,29 @@ export interface TraceEvent {
   reason?: string;
 }
 
+export interface RelatedProductCard {
+  product_id: string;
+  name: string;
+  subtitle: string;
+  ocop_rating: string;
+  origin?: string;
+  price_per_kg: number;
+  unit: string;
+  image_url: string;
+}
+
 export interface ChatMessage {
   id: string;
   role: 'user' | 'assistant';
   agent?: 'sales_agent' | 'warehouse_agent';
   content: string;
   timestamp: string;
+  latencyMs?: number;
   traces?: TraceEvent[];
   requiresLogin?: boolean;
   orderResult?: Record<string, unknown> | null;
+  relatedProducts?: RelatedProductCard[];
+  suggestions?: string[];
 }
 
 export interface OrderItemDetail {
@@ -171,4 +185,4 @@ export interface DashboardResponse {
   items: InventoryItemRow[];
 }
 
-export type ActiveTab = 'home' | 'catalog' | 'wholesale' | 'my-orders';
+export type ActiveTab = 'home' | 'catalog' | 'wholesale' | 'assistant' | 'my-orders';

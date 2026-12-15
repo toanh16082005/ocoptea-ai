@@ -1130,7 +1130,14 @@ async function runEdgeMultiAgentTurn(
 
   session.messages.push({ role: 'assistant', agent: 'sales_agent', content: finalReply });
   EDGE_SESSIONS.set(params.threadId, session);
-  return buildTurnPayload(params.threadId, session, finalReply, traceEvents, llmMode);
+  return buildTurnPayload(
+    params.threadId,
+    session,
+    finalReply,
+    traceEvents,
+    llmMode,
+    ragItems.map((r) => r.product_id)
+  );
 }
 
 async function executeWarehouseOrderHandoff(
@@ -1226,13 +1233,181 @@ async function executeWarehouseOrderHandoff(
   return buildTurnPayload(threadId, session, reply, traceEvents, 'edge_d1_acid_handoff');
 }
 
+function buildRelatedProductsAndSuggestions(
+  session: SharedAgentState,
+  finalResponse: string,
+  traceEvents: TraceEvent[],
+  ragCandidateIds: string[] = []
+) {
+  const guardrailNames = new Set(
+    traceEvents.filter((t) => t.type === 'guardrail').map((t) => String(t.name || ''))
+  );
+  const isOos = guardrailNames.has('OUT_OF_SCOPE_GUARDRAIL');
+  const isTemp = guardrailNames.has('TEA_SOMMELIER_GUARDRAIL');
+  const isBargain = guardrailNames.has('PRICE_BARGAINING_GUARDRAIL');
+  const isWhAnalytics =
+    session.current_agent === 'warehouse_agent' &&
+    traceEvents.some((t) => t.tool === 'inventory_analytics_tool');
+
+  const orderedPids: string[] = [];
+  if (!isOos && !isWhAnalytics) {
+    // 1) Mã SKU xuất hiện trực tiếp trong phản hồi LLM
+    const matches = finalResponse.match(/\bTN-[A-Z0-9]+-[A-Z0-9-]+\b/gi) || [];
+    for (const m of matches) {
+      const pid = m.toUpperCase();
+      if (!orderedPids.includes(pid)) orderedPids.push(pid);
+    }
+    // 2) Khớp tên dòng trà thực tế được nhắc trong văn phong tự nhiên của LLM (khi LLM không in mã SKU)
+    if (orderedPids.length < 2) {
+      const respNorm = stripAccents(finalResponse).toLowerCase();
+      const nameAliasRules: Array<[string[], string]> = [
+        [['dinh tien vua'], 'TN-DINH-02'],
+        [['dinh tam tra'], 'TN-DINH-03'],
+        [['dinh ngam suong', 'dinh huu co'], 'TN-DINH-04'],
+        [['dinh ngoc', 'che dinh', 'tra dinh'], 'TN-DINH-01'],
+        [['non tom thuong hang'], 'TN-NON-02'],
+        [['non tom canh hac', 'canh hac'], 'TN-NON-03'],
+        [['non tom phuc triu'], 'TN-NON-04'],
+        [['non tom thuong ty'], 'TN-NON-05'],
+        [['non tom'], 'TN-NON-01'],
+        [['moc cau phuc xuan'], 'TN-MOC-02'],
+        [['moc cau co truyen'], 'TN-MOC-03'],
+        [['moc cau'], 'TN-MOC-01'],
+        [['tra sen', 'sen bach diep'], 'TN-HOA-SEN-01'],
+        [['hoa nhai'], 'TN-HOA-NHAI-01'],
+        [['hoa buoi'], 'TN-HOA-BUOI-01'],
+        [['hong tra'], 'TN-HONGTRA-01'],
+        [['matcha'], 'TN-MATCHA-01'],
+        [['long van'], 'TN-LONGVAN-01'],
+        [['canh lai'], 'TN-LAI-01'],
+        [['co thu'], 'TN-COTHU-01'],
+        [['tra bup', 'che bup'], 'TN-BUP-01'],
+        [['song hy'], 'TN-BOX-SONGHY-01'],
+        [['trong dong'], 'TN-BOX-TRONGDONG-01'],
+        [['tu quy'], 'TN-BOX-TUQUY-01'],
+        [['tri ky'], 'TN-BOX-TRIKY-01'],
+        [['bat giac', 'phu quy'], 'TN-BOX-PHUQUY-01'],
+      ];
+      for (const [keys, pid] of nameAliasRules) {
+        if (keys.some((k) => respNorm.includes(k)) && !orderedPids.includes(pid)) {
+          orderedPids.push(pid);
+          if (orderedPids.length >= 2) break;
+        }
+      }
+    }
+    // 3) Bổ sung từ giỏ hàng hiện tại
+    for (const c of session.cart_items || []) {
+      const pid = String(c.product_id || '').toUpperCase();
+      if (pid && !orderedPids.includes(pid)) orderedPids.push(pid);
+    }
+    // 4) Bổ sung từ danh sách tài liệu RAG đã truy xuất
+    for (const pid of ragCandidateIds) {
+      const up = pid.toUpperCase();
+      if (up && !orderedPids.includes(up)) orderedPids.push(up);
+    }
+    // 5) Bổ sung từ tool args
+    if (orderedPids.length === 0) {
+      for (const t of traceEvents) {
+        if (t.type === 'tool_call' && t.args && typeof t.args.product_id === 'string') {
+          const pid = t.args.product_id.toUpperCase();
+          if (pid && !orderedPids.includes(pid)) orderedPids.push(pid);
+        }
+      }
+    }
+  }
+
+  const relatedProducts = orderedPids
+    .slice(0, 2)
+    .map((pid) => KNOWLEDGE_PRODUCTS.find((p) => p.product_id.toUpperCase() === pid))
+    .filter((p): p is (typeof KNOWLEDGE_PRODUCTS)[number] => Boolean(p))
+    .map((p) => ({
+      product_id: p.product_id,
+      name: p.name,
+      subtitle: `OCOP ${p.ocop_rating} • ${formatVnd(p.base_price_vnd)}/${p.unit}`,
+      ocop_rating: p.ocop_rating,
+      origin: p.origin,
+      price_per_kg: p.base_price_vnd,
+      unit: p.unit,
+      image_url: p.image_url,
+    }));
+
+  const orderOk =
+    session.order_context &&
+    typeof session.order_context === 'object' &&
+    session.order_context.status === 'SUCCESS';
+
+  let suggestions: string[];
+  if (isWhAnalytics) {
+    suggestions = [
+      'Lập đề xuất xả kho ưu đãi 15% cho các lô tồn > 180 ngày',
+      'Kiểm tra các dòng trà dưới mức tồn an toàn (Safety Stock)',
+      'Thống kê doanh thu và tổng số đơn hàng thành công',
+    ];
+  } else if (isOos) {
+    suggestions = [
+      'Giới thiệu các dòng Chè OCOP 5 sao nổi bật nhất',
+      'Chính sách chiết khấu giá sỉ theo mốc 5kg, 10kg, 20kg?',
+      'Gợi ý hộp quà trà biếu Sếp / Đối tác sang trọng',
+    ];
+  } else if (isTemp) {
+    suggestions = [
+      'Định lượng trà và thời gian hãm chuẩn cho ấm 200ml?',
+      'Nên dùng ấm tử sa hay ấm sứ Bát Tràng để pha trà?',
+      'Cách bảo quản chè Thái Nguyên giữ trọn hương cốm?',
+    ];
+  } else if (orderOk) {
+    suggestions = [
+      'Hướng dẫn pha trà chuẩn 80°C–85°C cho đơn hàng vừa đặt',
+      'Cách bảo quản chè sau khi mở túi hút chân không?',
+      'Xem thêm các bộ hộp quà biếu Chè OCOP 5 sao',
+    ];
+  } else if (isBargain) {
+    suggestions = [
+      'Báo giá sỉ 10kg Chè Nõn Tôm Đặc Biệt (giảm 15%)',
+      'Báo giá đại lý 20kg Chè Móc Câu 4 sao (giảm 20%)',
+      'Quà tặng kèm khi đặt đơn sỉ từ 5kg trở lên là gì?',
+    ];
+  } else if (relatedProducts.length >= 2) {
+    const [p1, p2] = relatedProducts;
+    suggestions = [
+      `Báo giá sỉ 5kg ${p1.name} (${p1.product_id})`,
+      `Báo giá sỉ 5kg ${p2.name} (${p2.product_id})`,
+      `So sánh hương vị giữa ${p1.name} và ${p2.name}?`,
+    ];
+  } else if (relatedProducts.length === 1) {
+    const p1 = relatedProducts[0];
+    suggestions = [
+      `Cách pha ${p1.name} chuẩn 80°C–85°C?`,
+      `Báo giá sỉ 10kg ${p1.name} (${p1.product_id})`,
+      session.cart_items.length > 0
+        ? 'Tôi muốn chốt đơn giao hàng ngay'
+        : 'Đặt mua sản phẩm này giao về Hà Nội',
+    ];
+  } else {
+    suggestions = [
+      'Phân biệt Chè Đinh Ngọc, Nõn Tôm và Móc Câu?',
+      'Báo giá sỉ 12kg Chè Móc Câu 4 sao',
+      'Nhiệt độ nước pha chuẩn cho chè Thái Nguyên là bao nhiêu?',
+    ];
+  }
+
+  return { relatedProducts, suggestions };
+}
+
 function buildTurnPayload(
   threadId: string,
   session: SharedAgentState,
   finalResponse: string,
   traceEvents: TraceEvent[],
-  llmMode: string
+  llmMode: string,
+  ragCandidateIds: string[] = []
 ) {
+  const { relatedProducts, suggestions } = buildRelatedProductsAndSuggestions(
+    session,
+    finalResponse,
+    traceEvents,
+    ragCandidateIds
+  );
   return {
     thread_id: threadId,
     active_agent: session.current_agent,
@@ -1247,6 +1422,8 @@ function buildTurnPayload(
     llm_mode: llmMode,
     turn_count: session.recursion_count,
     requires_login: false,
+    related_products: relatedProducts,
+    suggestions,
   };
 }
 
@@ -1356,10 +1533,82 @@ export async function handleWorkerApiRequest(request: Request, env: WorkerEnv): 
       return jsonResp({ total: products.length, products });
     }
 
-    // 4. GET /api/batches
+    // 4. GET /api/batches & POST /api/batches
     if (path === '/api/batches' && method === 'GET') {
       const analytics = await inventoryAnalyticsTool(env, 'all');
       return jsonResp({ total: analytics.items.length, batches: analytics.items });
+    }
+
+    if (path === '/api/batches' && method === 'POST') {
+      const body = (await request.json()) as {
+        batch_id: string;
+        product_id: string;
+        harvest_season: string;
+        roast_date: string;
+        expiry_date?: string;
+        quantity_kg: number;
+      };
+      const bid = (body.batch_id || '').trim().toUpperCase();
+      const pid = (body.product_id || '').trim().toUpperCase();
+      const roast = (body.roast_date || todayIso()).trim();
+      const dt = new Date(`${roast}T00:00:00Z`);
+      dt.setUTCFullYear(dt.getUTCFullYear() + 1);
+      const exp = (body.expiry_date || dt.toISOString().slice(0, 10)).trim();
+      const qtyKg = Number(body.quantity_kg || 0);
+      if (!bid || !pid || qtyKg <= 0) {
+        return jsonResp({ detail: 'Thiếu thông tin lô sao sấy hợp lệ.' }, 400);
+      }
+      if (env.DB) {
+        await env.DB.prepare(
+          `INSERT INTO batches (batch_id, product_id, harvest_season, roast_date, expiry_date, initial_kg, remaining_kg, status)
+           VALUES (?, ?, ?, ?, ?, ?, ?, 'ACTIVE')`
+        )
+          .bind(bid, pid, body.harvest_season || 'Vụ Thu 2026', roast, exp, qtyKg, qtyKg)
+          .run();
+      }
+      return jsonResp({
+        status: 'ok',
+        batch_id: bid,
+        product_id: pid,
+        harvest_season: body.harvest_season || 'Vụ Thu 2026',
+        roast_date: roast,
+        expiry_date: exp,
+        quantity_kg: qtyKg,
+      });
+    }
+
+    // 4b. GET /api/knowledge & POST /api/knowledge/sync
+    if (path === '/api/knowledge' && method === 'GET') {
+      return jsonResp({
+        total: KNOWLEDGE_PRODUCTS.length,
+        rag_backend: 'edge_static_json',
+        chroma_collection: 'ocopTeaKnowledge.json',
+        chroma_docs_count: KNOWLEDGE_PRODUCTS.length,
+        documents: KNOWLEDGE_PRODUCTS.map((p) => ({
+          id: p.product_id,
+          name: p.name,
+          category: p.category,
+          ocop_rating: p.ocop_rating,
+          origin: p.origin,
+          price_per_kg: p.base_price_vnd,
+          unit: p.unit,
+          harvest_standard: p.harvest_standard,
+          brew_temp: p.brew_temp,
+          source_file: `frontend/worker/ocopTeaKnowledge.json#${p.product_id}`,
+          excerpt: p.description,
+        })),
+      });
+    }
+
+    if (path === '/api/knowledge/sync' && method === 'POST') {
+      return jsonResp({
+        status: 'ok',
+        rag_backend: 'edge_static_json',
+        chroma_collection: 'ocopTeaKnowledge.json',
+        synced_documents: KNOWLEDGE_PRODUCTS.length,
+        chroma_docs_count: KNOWLEDGE_PRODUCTS.length,
+        synced_at: new Date().toISOString().replace('T', ' ').slice(0, 19),
+      });
     }
 
     // 5. GET /api/analytics & GET /api/inventory/dashboard
@@ -1454,6 +1703,7 @@ export async function handleWorkerApiRequest(request: Request, env: WorkerEnv): 
 
     // 10. POST /api/chat/stream (SSE Streaming chuẩn tương thích 100% FastAPI)
     if (path === '/api/chat/stream' && method === 'POST') {
+      const startedAt = Date.now();
       const body = (await request.json()) as {
         thread_id?: string;
         message?: string;
@@ -1465,6 +1715,7 @@ export async function handleWorkerApiRequest(request: Request, env: WorkerEnv): 
         authUser,
         cartItems: body.cart_items || [],
       });
+      const latencyMs = Date.now() - startedAt;
 
       const encoder = new TextEncoder();
       const stream = new ReadableStream({
@@ -1489,6 +1740,9 @@ export async function handleWorkerApiRequest(request: Request, env: WorkerEnv): 
             llm_mode: out.llm_mode,
             turn_count: out.turn_count,
             requires_login: out.requires_login,
+            related_products: out.related_products,
+            suggestions: out.suggestions,
+            latency_ms: latencyMs,
           });
           controller.close();
         },
